@@ -11,7 +11,10 @@ import {
   LayoutGrid,
   Search,
   Settings,
-  LineChart
+  LineChart,
+  LogIn,
+  LogOut,
+  User
 } from 'lucide-react';
 
 const WORKFLOW_STAGES = [
@@ -36,7 +39,10 @@ export default function Navbar({
   viewMode,
   setViewMode,
   activeStage,
-  onSelectStage
+  onSelectStage,
+  authUser,
+  onOpenLogin,
+  onLogout
 }) {
   const isStageDone = (id) => {
     if (id === 'corpus') return docCount > 0;
@@ -171,6 +177,34 @@ export default function Navbar({
                 <span className="hidden sm:inline">Focused</span>
               </button>
             </div>
+          )}
+
+          {/* Top-Right Auth Control (Login when Guest / User + Logout when Signed In) */}
+          {authUser ? (
+            <div className="flex items-center gap-1.5 pl-1 border-l border-zinc-200">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] font-semibold text-emerald-800">
+                <User className="w-3.5 h-3.5" />
+                {authUser}
+              </span>
+              <button
+                type="button"
+                onClick={onLogout}
+                title="Sign out"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-[11px] font-semibold text-zinc-700 cursor-pointer"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Logout</span>
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={onOpenLogin}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold shadow-2xs cursor-pointer transition-colors"
+            >
+              <LogIn className="w-3.5 h-3.5" />
+              <span>Login</span>
+            </button>
           )}
         </div>
       </div>

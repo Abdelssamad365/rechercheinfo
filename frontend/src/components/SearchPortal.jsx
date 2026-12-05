@@ -3,8 +3,6 @@ import {
   Search,
   User,
   LogIn,
-  LogOut,
-  UserPlus,
   Bookmark,
   Download,
   Trash2,
@@ -45,13 +43,15 @@ function HighlightText({ text, terms }) {
   );
 }
 
-export default function SearchPortal({ onNotify, onInspectDocument }) {
+export default function SearchPortal({
+  onNotify,
+  onInspectDocument,
+  token = '',
+  username = '',
+  onClearAuth,
+  onRequestLogin
+}) {
   const [subTab, setSubTab] = useState('search'); // 'search' | 'saved' | 'profile'
-  const [token, setToken] = useState(() => localStorage.getItem('reuters_auth_token') || '');
-  const [username, setUsername] = useState(() => localStorage.getItem('reuters_auth_user') || '');
-  const [authMode, setAuthMode] = useState(null); // null | 'login' | 'register'
-  const [authUserInput, setAuthUserInput] = useState('');
-  const [authPassInput, setAuthPassInput] = useState('');
 
   const [adminConfig, setAdminConfig] = useState(null);
   const [testQueries, setTestQueries] = useState([]);
@@ -72,19 +72,25 @@ export default function SearchPortal({ onNotify, onInspectDocument }) {
       const me = await api.getMyProfile(activeToken);
       setProfileDoc(me);
     } catch {
-      localStorage.removeItem('reuters_auth_token');
-      localStorage.removeItem('reuters_auth_user');
-      setToken('');
-      setUsername('');
+      onClearAuth?.();
       setProfileDoc(null);
     }
-  }, []);
+  }, [onClearAuth]);
 
   useEffect(() => {
-    api.getSearchConfig().then((d) => setAdminConfig(d.config)).catch(() => {});
-    api.getTestQueries().then((d) => setTestQueries(d.queries || [])).catch(() => {});
-    if (token) refreshProfile(token);
-  }, [token, refreshProfile]);
+    let cancelled = false;
+    api.getSearchConfig().then((d) => { if (!cancelled) setAdminConfig(d.config); }).catch(() => {});
+    api.getTestQueries().then((d) => { if (!cancelled) setTestQueries(d.queries || []); }).catch(() => {});
+    if (token) {
+      api.getMyProfile(token)
+        .then((me) => { if (!cancelled) setProfileDoc(me); })
+        .catch(() => { if (!cancelled) { onClearAuth?.(); setProfileDoc(null); } });
+    } else {
+      setProfileDoc(null);
+      setSubTab('search');
+    }
+    return () => { cancelled = true; };
+  }, [token, onClearAuth]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -97,37 +103,7 @@ export default function SearchPortal({ onNotify, onInspectDocument }) {
         .then((res) => setSearchResult(res))
         .catch(() => {});
     }
-  }, []);
-
-  const handleAuthSubmit = async (e) => {
-    e.preventDefault();
-    try {
-      const fn = authMode === 'register' ? api.registerUser : api.loginUser;
-      const res = await fn(authUserInput, authPassInput);
-      localStorage.setItem('reuters_auth_token', res.token);
-      localStorage.setItem('reuters_auth_user', res.username);
-      setToken(res.token);
-      setUsername(res.username);
-      setAuthMode(null);
-      setAuthUserInput('');
-      setAuthPassInput('');
-      onNotify?.('success', 'Authenticated', `Signed in as ${res.username}.`);
-      refreshProfile(res.token);
-    } catch (err) {
-      onNotify?.('error', 'Authentication Failed', err.message);
-    }
-  };
-
-  const handleLogout = async () => {
-    if (token) await api.logoutUser(token).catch(() => {});
-    localStorage.removeItem('reuters_auth_token');
-    localStorage.removeItem('reuters_auth_user');
-    setToken('');
-    setUsername('');
-    setProfileDoc(null);
-    setSubTab('search');
-    onNotify?.('info', 'Signed Out', 'Switched to Guest mode.');
-  };
+  }, [token]);
 
   const handleSelectTestQuery = (qid, formOverride = testQueryForm) => {
     setSelectedTestQid(qid);
@@ -269,82 +245,25 @@ export default function SearchPortal({ onNotify, onInspectDocument }) {
 
         <div className="flex items-center gap-2">
           {username ? (
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800">
-                <User className="w-3.5 h-3.5" />
-                {username}
-              </span>
-              <button
-                type="button"
-                onClick={handleLogout}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-zinc-200 hover:bg-zinc-50 text-xs font-semibold text-zinc-700 cursor-pointer"
-              >
-                <LogOut className="w-3.5 h-3.5" />
-                Logout
-              </button>
-            </div>
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800">
+              <User className="w-3.5 h-3.5" />
+              Signed in as {username}
+            </span>
           ) : (
             <div className="flex items-center gap-2">
-              <span className="text-xs text-zinc-500 mr-1">Mode: <strong>Guest</strong></span>
+              <span className="text-xs text-zinc-500">Mode: <strong>Guest</strong> (Top-K search only)</span>
               <button
                 type="button"
-                onClick={() => setAuthMode(authMode === 'login' ? null : 'login')}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-zinc-200 hover:bg-zinc-50 text-xs font-semibold text-zinc-800 cursor-pointer"
+                onClick={onRequestLogin}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-zinc-200 hover:bg-zinc-50 text-xs font-semibold text-zinc-800 cursor-pointer"
               >
                 <LogIn className="w-3.5 h-3.5" />
-                Login
-              </button>
-              <button
-                type="button"
-                onClick={() => setAuthMode(authMode === 'register' ? null : 'register')}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold cursor-pointer"
-              >
-                <UserPlus className="w-3.5 h-3.5" />
-                Register
+                Sign In
               </button>
             </div>
           )}
         </div>
       </div>
-
-      {/* Auth Form */}
-      {!username && authMode && (
-        <form
-          onSubmit={handleAuthSubmit}
-          className="bg-white rounded-2xl border border-zinc-200 p-4 sm:p-5 flex flex-col sm:flex-row items-end gap-3"
-        >
-          <div className="flex-1 w-full">
-            <label className="block text-xs font-semibold text-zinc-700 mb-1">Username</label>
-            <input
-              type="text"
-              required
-              minLength={3}
-              value={authUserInput}
-              onChange={(e) => setAuthUserInput(e.target.value)}
-              placeholder="e.g. etudiant42"
-              className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-xs"
-            />
-          </div>
-          <div className="flex-1 w-full">
-            <label className="block text-xs font-semibold text-zinc-700 mb-1">Password</label>
-            <input
-              type="password"
-              required
-              minLength={4}
-              value={authPassInput}
-              onChange={(e) => setAuthPassInput(e.target.value)}
-              placeholder="••••••"
-              className="w-full rounded-lg border border-zinc-200 px-3 py-2 text-xs"
-            />
-          </div>
-          <button
-            type="submit"
-            className="px-4 py-2 rounded-lg bg-zinc-900 text-white text-xs font-semibold cursor-pointer"
-          >
-            {authMode === 'register' ? 'Create Account' : 'Sign In'}
-          </button>
-        </form>
-      )}
 
       {/* SUBTAB 1: SEARCH */}
       {subTab === 'search' && (

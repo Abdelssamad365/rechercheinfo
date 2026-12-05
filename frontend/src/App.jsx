@@ -10,6 +10,7 @@ import DocumentQuickPeek from './components/DocumentQuickPeek';
 import AdminSearchConfigSection from './components/AdminSearchConfigSection';
 import EvaluationDashboardSection from './components/EvaluationDashboardSection';
 import SearchPortal from './components/SearchPortal';
+import LandingAuthScreen from './components/LandingAuthScreen';
 import { api } from './services/api';
 
 const DEFAULT_PLAYGROUND_TEXT = `<REUTERS><TITLE>BAHIA COCOA TRADERS</TITLE><BODY>The 15 Brazilian exporters were selling cocoa beans quickly, while European buyers bought 180,000 bags from the banks!</BODY></REUTERS>`;
@@ -36,10 +37,26 @@ export default function App() {
   const [appLoading, setAppLoading] = useState(false);
   const [activeCheckpointName, setActiveCheckpointName] = useState('');
 
+  // Global auth state & entry screen
+  const [authToken, setAuthToken] = useState(() => localStorage.getItem('reuters_auth_token') || '');
+  const [authUser, setAuthUser] = useState(() => localStorage.getItem('reuters_auth_user') || '');
+  const [hasEnteredApp, setHasEnteredApp] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('mode') || params.get('stage')) return true;
+    return Boolean(localStorage.getItem('reuters_auth_token'));
+  });
+  const [showAuthScreen, setShowAuthScreen] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('mode') || params.get('stage')) return false;
+    return !localStorage.getItem('reuters_auth_token');
+  });
+
   // Workspace navigation state (supports ?mode=search or ?stage=evaluation)
   const [appMode, setAppMode] = useState(() => {
     const params = new URLSearchParams(window.location.search);
-    return params.get('mode') === 'search' ? 'search' : 'admin';
+    if (params.get('stage')) return 'admin';
+    if (params.get('mode') === 'admin') return 'admin';
+    return 'search';
   });
   const [viewMode, setViewMode] = useState(() => {
     const params = new URLSearchParams(window.location.search);
@@ -215,7 +232,57 @@ export default function App() {
     );
   };
 
+  const handleAuthSuccess = useCallback(
+    (token, username) => {
+      localStorage.setItem('reuters_auth_token', token);
+      localStorage.setItem('reuters_auth_user', username);
+      setAuthToken(token);
+      setAuthUser(username);
+      setShowAuthScreen(false);
+      setHasEnteredApp(true);
+      setAppMode('search');
+      addToast('success', 'Signed In', `Welcome back, ${username}!`);
+    },
+    [addToast]
+  );
+
+  const handleClearAuth = useCallback(() => {
+    localStorage.removeItem('reuters_auth_token');
+    localStorage.removeItem('reuters_auth_user');
+    setAuthToken('');
+    setAuthUser('');
+  }, []);
+
+  const handleLogout = useCallback(async () => {
+    if (authToken) await api.logoutUser(authToken).catch(() => {});
+    handleClearAuth();
+    addToast('info', 'Signed Out', 'You are now browsing in Guest mode.');
+  }, [authToken, handleClearAuth, addToast]);
+
   const shouldRender = (stageId) => viewMode === 'scroll' || activeStage === stageId;
+
+  if (showAuthScreen) {
+    return (
+      <>
+        <LandingAuthScreen
+          onAuthSuccess={handleAuthSuccess}
+          onContinueGuest={() => {
+            setShowAuthScreen(false);
+            setHasEnteredApp(true);
+            setAppMode('search');
+          }}
+          onOpenAdmin={() => {
+            setShowAuthScreen(false);
+            setHasEnteredApp(true);
+            setAppMode('admin');
+          }}
+          canCancel={hasEnteredApp}
+          onCancel={() => setShowAuthScreen(false)}
+        />
+        <ToastContainer toasts={toasts} onDismiss={dismissToast} />
+      </>
+    );
+  }
 
   return (
     <div className="min-h-screen studio-canvas text-zinc-900 flex flex-col font-sans selection:bg-zinc-900 selection:text-white">
@@ -233,6 +300,9 @@ export default function App() {
         setViewMode={setViewMode}
         activeStage={activeStage}
         onSelectStage={navigateToStage}
+        authUser={authUser}
+        onOpenLogin={() => setShowAuthScreen(true)}
+        onLogout={handleLogout}
       />
 
       {/* Main Studio Workspace */}
@@ -240,6 +310,10 @@ export default function App() {
         {appMode === 'search' ? (
           <SearchPortal
             onNotify={addToast}
+            token={authToken}
+            username={authUser}
+            onClearAuth={handleClearAuth}
+            onRequestLogin={() => setShowAuthScreen(true)}
             onInspectDocument={(docId, highlightTerm, weight, modelLabel) =>
               setQuickPeek({ docId, highlightTerm, weight, modelLabel })
             }
