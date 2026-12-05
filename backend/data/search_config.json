@@ -1,0 +1,8 @@
+{
+  "index_name": "reuters_part2_index",
+  "model": "tfidf",
+  "matching": "cosine",
+  "max_query_terms": 15,
+  "overflow_behavior": "truncate",
+  "top_k": 10
+}

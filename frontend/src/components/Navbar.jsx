@@ -8,7 +8,10 @@ import {
   Layers,
   HardDrive,
   Rows3,
-  LayoutGrid
+  LayoutGrid,
+  Search,
+  Settings,
+  LineChart
 } from 'lucide-react';
 
 const WORKFLOW_STAGES = [
@@ -16,7 +19,9 @@ const WORKFLOW_STAGES = [
   { id: 'pipeline', num: '02', label: 'NLP Pipeline', icon: Sliders },
   { id: 'metrics', num: '03', label: 'RAM Benchmarks', icon: BarChart3 },
   { id: 'explorer', num: '04', label: 'Index Explorer', icon: Layers },
-  { id: 'export', num: '05', label: 'Persistence', icon: HardDrive }
+  { id: 'export', num: '05', label: 'Persistence', icon: HardDrive },
+  { id: 'search-config', num: '06', label: 'Search Settings', icon: Settings },
+  { id: 'evaluation', num: '07', label: 'Evaluation', icon: LineChart }
 ];
 
 export default function Navbar({
@@ -26,6 +31,8 @@ export default function Navbar({
   vocabSize,
   backendOnline,
   activeStepCount,
+  appMode,
+  setAppMode,
   viewMode,
   setViewMode,
   activeStage,
@@ -102,41 +109,74 @@ export default function Navbar({
             </span>
           </div>
 
-          {/* Workspace View Mode Switcher */}
+          {/* Admin Studio vs Search Portal Mode Switcher */}
           <div
             role="group"
-            aria-label="Workspace layout mode"
-            className="inline-flex bg-zinc-100 p-0.5 rounded-lg border border-zinc-200"
+            aria-label="Application mode"
+            className="inline-flex bg-zinc-900 p-0.5 rounded-lg border border-zinc-800"
           >
             <button
-              onClick={() => setViewMode('scroll')}
-              title="Continuous Studio View (all sections visible)"
+              onClick={() => setAppMode('admin')}
               className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${
-                viewMode === 'scroll'
+                appMode === 'admin'
                   ? 'bg-white text-zinc-900 shadow-2xs'
-                  : 'text-zinc-500 hover:text-zinc-900'
+                  : 'text-zinc-300 hover:text-white'
               }`}
             >
-              <Rows3 className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Scroll</span>
+              <Settings className="w-3.5 h-3.5" />
+              <span>Admin Studio</span>
             </button>
             <button
-              onClick={() => setViewMode('tabs')}
-              title="Focused Stage View (one module at a time)"
+              onClick={() => setAppMode('search')}
               className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${
-                viewMode === 'tabs'
+                appMode === 'search'
                   ? 'bg-white text-zinc-900 shadow-2xs'
-                  : 'text-zinc-500 hover:text-zinc-900'
+                  : 'text-zinc-300 hover:text-white'
               }`}
             >
-              <LayoutGrid className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Focused</span>
+              <Search className="w-3.5 h-3.5" />
+              <span>Search Portal</span>
             </button>
           </div>
+
+          {/* Workspace View Mode Switcher */}
+          {appMode === 'admin' && (
+            <div
+              role="group"
+              aria-label="Workspace layout mode"
+              className="inline-flex bg-zinc-100 p-0.5 rounded-lg border border-zinc-200"
+            >
+              <button
+                onClick={() => setViewMode('scroll')}
+                title="Continuous Studio View (all sections visible)"
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${
+                  viewMode === 'scroll'
+                    ? 'bg-white text-zinc-900 shadow-2xs'
+                    : 'text-zinc-500 hover:text-zinc-900'
+                }`}
+              >
+                <Rows3 className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Scroll</span>
+              </button>
+              <button
+                onClick={() => setViewMode('tabs')}
+                title="Focused Stage View (one module at a time)"
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${
+                  viewMode === 'tabs'
+                    ? 'bg-white text-zinc-900 shadow-2xs'
+                    : 'text-zinc-500 hover:text-zinc-900'
+                }`}
+              >
+                <LayoutGrid className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Focused</span>
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
-      {/* Interactive 5-Stage Workflow Stepper Rail */}
+      {/* Interactive 7-Stage Workflow Stepper Rail */}
+      {appMode === 'admin' && (
       <div className="border-t border-zinc-100 bg-zinc-50/75">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav
@@ -190,6 +230,7 @@ export default function Navbar({
           </nav>
         </div>
       </div>
+      )}
     </header>
   );
 }

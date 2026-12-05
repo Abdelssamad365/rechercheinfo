@@ -7,9 +7,11 @@ from pydantic import BaseModel
 from core.memory_monitor import compute_index_metrics
 from core.storage import (
     delete_saved_index,
+    export_classes_json,
     get_saved_index_file_path,
     import_index_from_json_bytes,
     list_saved_indexes,
+    load_classes_json,
     load_index_from_disk,
     sanitize_checkpoint_name,
     save_index_to_disk,
@@ -124,3 +126,30 @@ def remove_saved_index(filename: str):
         "message": f"Removed checkpoint '{clean_name}' from disk.",
         "deleted": clean_name,
     }
+
+
+@router.post("/classes")
+def export_corpus_classes():
+    """Exports `classes.json` ({NEWID: [topics]}) for the active corpus."""
+    docs = state.documents or list(state.search_docs_by_id.values())
+    if not docs:
+        raise HTTPException(status_code=400, detail="No documents loaded to export classes.")
+    res = export_classes_json(docs)
+    state.classes_map = load_classes_json()
+    return {
+        "status": "success",
+        "message": f"Exported classes.json for {res['num_documents']} documents.",
+        **res,
+    }
+
+
+@router.get("/classes")
+def download_classes_json():
+    """Downloads `classes.json` from disk."""
+    import os
+    from core.storage import DEFAULT_SAVE_DIR
+
+    path = os.path.join(DEFAULT_SAVE_DIR, "classes.json")
+    if not os.path.isfile(path):
+        raise HTTPException(status_code=404, detail="classes.json not found on disk.")
+    return FileResponse(path=path, media_type="application/json", filename="classes.json")

@@ -7,6 +7,9 @@ import IndexExplorer from './components/IndexExplorer';
 import ExportSection from './components/ExportSection';
 import ToastContainer from './components/ToastContainer';
 import DocumentQuickPeek from './components/DocumentQuickPeek';
+import AdminSearchConfigSection from './components/AdminSearchConfigSection';
+import EvaluationDashboardSection from './components/EvaluationDashboardSection';
+import SearchPortal from './components/SearchPortal';
 import { api } from './services/api';
 
 const DEFAULT_PLAYGROUND_TEXT = `<REUTERS><TITLE>BAHIA COCOA TRADERS</TITLE><BODY>The 15 Brazilian exporters were selling cocoa beans quickly, while European buyers bought 180,000 bags from the banks!</BODY></REUTERS>`;
@@ -33,9 +36,19 @@ export default function App() {
   const [appLoading, setAppLoading] = useState(false);
   const [activeCheckpointName, setActiveCheckpointName] = useState('');
 
-  // Workspace navigation state
-  const [viewMode, setViewMode] = useState('scroll'); // 'scroll' | 'tabs'
-  const [activeStage, setActiveStage] = useState('corpus');
+  // Workspace navigation state (supports ?mode=search or ?stage=evaluation)
+  const [appMode, setAppMode] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('mode') === 'search' ? 'search' : 'admin';
+  });
+  const [viewMode, setViewMode] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('stage') ? 'tabs' : 'scroll';
+  }); // 'scroll' | 'tabs'
+  const [activeStage, setActiveStage] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('stage') || 'corpus';
+  });
 
   // Floating Toasts & Document Quick-Peek Slide-over
   const [toasts, setToasts] = useState([]);
@@ -107,7 +120,7 @@ export default function App() {
   useEffect(() => {
     if (viewMode !== 'scroll') return;
 
-    const ids = ['corpus', 'pipeline', 'metrics', 'explorer', 'export'];
+    const ids = ['corpus', 'pipeline', 'metrics', 'explorer', 'export', 'search-config', 'evaluation'];
     const handleScroll = () => {
       const offset = 180;
       for (let i = ids.length - 1; i >= 0; i--) {
@@ -214,6 +227,8 @@ export default function App() {
         vocabSize={vocabSize}
         backendOnline={backendOnline}
         activeStepCount={stepOrder.length}
+        appMode={appMode}
+        setAppMode={setAppMode}
         viewMode={viewMode}
         setViewMode={setViewMode}
         activeStage={activeStage}
@@ -222,6 +237,15 @@ export default function App() {
 
       {/* Main Studio Workspace */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-14 space-y-6">
+        {appMode === 'search' ? (
+          <SearchPortal
+            onNotify={addToast}
+            onInspectDocument={(docId, highlightTerm, weight, modelLabel) =>
+              setQuickPeek({ docId, highlightTerm, weight, modelLabel })
+            }
+          />
+        ) : (
+        <>
         {/* 1. Dataset Ingestion & Corpus Explorer */}
         {shouldRender('corpus') && (
           <section id="section-corpus" className="scroll-mt-32">
@@ -301,6 +325,25 @@ export default function App() {
               onNotify={addToast}
             />
           </section>
+        )}
+
+        {/* 6. Search Parameters & Part 2 Corpus Controls */}
+        {shouldRender('search-config') && (
+          <section id="section-search-config" className="scroll-mt-32">
+            <AdminSearchConfigSection
+              onNotify={addToast}
+              onDatasetLoaded={handleDatasetLoaded}
+            />
+          </section>
+        )}
+
+        {/* 7. Evaluation Dashboard & Model Comparison */}
+        {shouldRender('evaluation') && (
+          <section id="section-evaluation" className="scroll-mt-32">
+            <EvaluationDashboardSection onNotify={addToast} />
+          </section>
+        )}
+        </>
         )}
       </main>
 

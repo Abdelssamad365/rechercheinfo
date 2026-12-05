@@ -1,0 +1,66 @@
+{
+  "target_classes": [
+    "earn",
+    "acq",
+    "money-fx",
+    "grain",
+    "crude",
+    "trade",
+    "interest",
+    "ship",
+    "wheat",
+    "corn"
+  ],
+  "queries": [
+    {
+      "qid": "earn",
+      "q_nom": "earn",
+      "q_desc": "corporate earnings quarterly profit dividend revenue share"
+    },
+    {
+      "qid": "acq",
+      "q_nom": "acq",
+      "q_desc": "acquisition merger takeover buyout stake shares"
+    },
+    {
+      "qid": "money-fx",
+      "q_nom": "money-fx",
+      "q_desc": "foreign exchange currency dollar yen central bank"
+    },
+    {
+      "qid": "grain",
+      "q_nom": "grain",
+      "q_desc": "grain harvest agriculture crop cereal exports"
+    },
+    {
+      "qid": "crude",
+      "q_nom": "crude",
+      "q_desc": "crude oil petroleum opec barrel refinery prices"
+    },
+    {
+      "qid": "trade",
+      "q_nom": "trade",
+      "q_desc": "international trade deficit tariff import export surplus"
+    },
+    {
+      "qid": "interest",
+      "q_nom": "interest",
+      "q_desc": "interest rate federal reserve discount prime lending"
+    },
+    {
+      "qid": "ship",
+      "q_nom": "ship",
+      "q_desc": "shipping vessel tanker port cargo maritime freight"
+    },
+    {
+      "qid": "wheat",
+      "q_nom": "wheat",
+      "q_desc": "wheat flour winter spring harvest export bushel"
+    },
+    {
+      "qid": "corn",
+      "q_nom": "corn",
+      "q_desc": "corn maize feed grain bushel crop"
+    }
+  ]
+}

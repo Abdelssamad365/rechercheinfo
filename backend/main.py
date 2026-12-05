@@ -9,7 +9,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from api import dataset_router, export_router, index_router, pipeline_router
+from api import (
+    dataset_router,
+    eval_router,
+    export_router,
+    index_router,
+    pipeline_router,
+    search_router,
+    users_router,
+)
 from state import state
 
 
@@ -43,6 +51,9 @@ app.include_router(dataset_router)
 app.include_router(pipeline_router)
 app.include_router(index_router)
 app.include_router(export_router)
+app.include_router(search_router)
+app.include_router(users_router)
+app.include_router(eval_router)
 
 
 @app.get("/")

@@ -33,6 +33,7 @@ export const api = {
 
   // Dataset
   loadSample: () => apiRequest('/dataset/sample'),
+  loadPart2Corpus: () => apiRequest('/dataset/part2'),
   uploadFile: (file) => {
     const formData = new FormData();
     formData.append('file', file);
@@ -119,6 +120,110 @@ export const api = {
     const blob = await res.blob();
     const baseName = filename.replace(/\.(json|pkl)$/i, '');
     const outName = `${baseName}.${fmt === 'pkl' ? 'pkl' : 'json'}`;
+    const blobUrl = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = blobUrl;
+    link.download = outName;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.URL.revokeObjectURL(blobUrl);
+    return outName;
+  },
+  exportClassesJson: () => apiRequest('/export/classes', { method: 'POST' }),
+
+  // Part 2: Search Configuration & Execution
+  getSearchConfig: () => apiRequest('/search/config'),
+  updateSearchConfig: (config) =>
+    apiRequest('/search/config', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(config)
+    }),
+  getTestQueries: () => apiRequest('/search/test-queries'),
+  runSearch: (query, testQid = null, token = null) =>
+    apiRequest('/search/query', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {})
+      },
+      body: JSON.stringify({ query, test_qid: testQid })
+    }),
+
+  // Part 2: User Auth, History & Profile
+  registerUser: (username, password) =>
+    apiRequest('/users/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password })
+    }),
+  loginUser: (username, password) =>
+    apiRequest('/users/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password })
+    }),
+  logoutUser: (token) =>
+    apiRequest('/users/logout', {
+      method: 'POST',
+      headers: token ? { Authorization: `Bearer ${token}` } : {}
+    }),
+  getMyProfile: (token) =>
+    apiRequest('/users/me', {
+      headers: { Authorization: `Bearer ${token}` }
+    }),
+  markResultRelevance: (historyId, newid, relevant, token) =>
+    apiRequest(`/users/history/${historyId}/relevance`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`
+      },
+      body: JSON.stringify({ newid, relevant })
+    }),
+  saveSearchEntry: (historyId, token) =>
+    apiRequest(`/users/history/${historyId}/save`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${token}` }
+    }),
+  deleteSavedSearch: (historyId, token) =>
+    apiRequest(`/users/saved/${historyId}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${token}` }
+    }),
+  downloadSearchHistory: async (historyId, fmt, token) => {
+    const url = `${BASE_URL}/users/history/${historyId}/download?fmt=${encodeURIComponent(fmt)}`;
+    const res = await fetch(url, {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    if (!res.ok) {
+      const errData = await res.json().catch(() => ({ detail: res.statusText }));
+      throw new Error(errData.detail || `Download failed (${res.status})`);
+    }
+    const blob = await res.blob();
+    const outName = `search_${historyId}.${fmt === 'json' ? 'json' : 'csv'}`;
+    const blobUrl = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = blobUrl;
+    link.download = outName;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.URL.revokeObjectURL(blobUrl);
+    return outName;
+  },
+
+  // Part 2: Model Evaluation
+  getEvalSummary: () => apiRequest('/eval/summary'),
+  runEvaluation: () => apiRequest('/eval/run', { method: 'POST' }),
+  exportEvalFile: async (fmt = 'csv') => {
+    const cleanFmt = fmt === 'json' ? 'json' : 'csv';
+    const url = `${BASE_URL}/eval/export/${cleanFmt}`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`Export failed (${res.status})`);
+    const blob = await res.blob();
+    const outName = `evaluation_summary.${cleanFmt}`;
     const blobUrl = window.URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = blobUrl;

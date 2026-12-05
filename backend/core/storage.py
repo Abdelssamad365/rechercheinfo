@@ -60,7 +60,9 @@ def index_from_json_dict(data: Dict[str, Any]) -> Tuple[MultiModelIndex, Dict[st
     meta = data.get("metadata") if isinstance(data.get("metadata"), dict) else {}
     raw_df = data.get("term_doc_freq") if isinstance(data.get("term_doc_freq"), dict) else {}
 
-    index = MultiModelIndex()
+    idf_mode = str(meta.get("idf_mode", "log10_smooth"))
+    round_digits = meta.get("round_digits", 4)
+    index = MultiModelIndex(idf_mode=idf_mode, round_digits=round_digits)
     index.vocabulary = [str(term) for term in vocabulary]
     index.doc_ids = _collect_doc_ids(meta, inverted_indexes)
     index.term_doc_freq = {t: int(raw_df.get(t, 0)) for t in index.vocabulary}
@@ -85,6 +87,8 @@ def index_from_json_dict(data: Dict[str, Any]) -> Tuple[MultiModelIndex, Dict[st
             if index.term_doc_freq.get(term, 0) == 0 and postings:
                 index.term_doc_freq[term] = len(postings)
 
+    index.idf_scores = index._compute_idf_scores()
+    index.recompute_norms_from_inverted()
     return index, meta
 
 
@@ -110,6 +114,8 @@ def save_index_to_disk(
             "vocabulary_size": index.vocabulary_size,
             "pipeline_steps": pipeline_steps,
             "doc_ids": index.doc_ids,
+            "idf_mode": getattr(index, "idf_mode", "log10_smooth"),
+            "round_digits": getattr(index, "round_digits", 4),
         },
         "vocabulary": index.vocabulary,
         "term_doc_freq": index.term_doc_freq,
@@ -158,7 +164,12 @@ def load_index_from_disk(
         try:
             with open(pickle_path, "rb") as f:
                 saved = pickle.load(f)
-            return saved["index"], {
+            loaded_idx = saved["index"]
+            if not getattr(loaded_idx, "idf_scores", None):
+                loaded_idx.idf_scores = loaded_idx._compute_idf_scores()
+            if any(not getattr(m, "doc_norms_sq", None) for m in loaded_idx.models.values()):
+                loaded_idx.recompute_norms_from_inverted()
+            return loaded_idx, {
                 "name": base_name,
                 "pipeline_steps": saved.get("pipeline_steps", []),
                 "timestamp": saved.get("timestamp", ""),
@@ -185,6 +196,8 @@ def list_saved_indexes(save_dir: str = DEFAULT_SAVE_DIR) -> List[Dict[str, Any]]
         try:
             with open(fpath, "r", encoding="utf-8") as f:
                 data = json.load(f)
+            if not isinstance(data, dict) or "inverted_indexes" not in data:
+                continue
             meta = data.get("metadata", {})
             stat = os.stat(fpath)
             entries.append({
@@ -248,3 +261,29 @@ def delete_saved_index(filename: str, save_dir: str = DEFAULT_SAVE_DIR) -> bool:
             removed = True
 
     return removed
+
+
+def export_classes_json(
+    documents: List[Any],
+    filepath: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Exports `{doc_id: topics}` mapping to disk (defaults to `saved_indexes/classes.json`)."""
+    target_path = filepath or os.path.join(DEFAULT_SAVE_DIR, "classes.json")
+    os.makedirs(os.path.dirname(target_path), exist_ok=True)
+    classes_map: Dict[str, List[str]] = {
+        str(doc.doc_id): list(getattr(doc, "topics", []) or [])
+        for doc in documents
+    }
+    with open(target_path, "w", encoding="utf-8") as f:
+        json.dump(classes_map, f, indent=2)
+    return {"path": target_path, "num_documents": len(classes_map)}
+
+
+def load_classes_json(filepath: Optional[str] = None) -> Dict[str, List[str]]:
+    """Loads `{doc_id: [topics]}` mapping from disk if present."""
+    target_path = filepath or os.path.join(DEFAULT_SAVE_DIR, "classes.json")
+    if not os.path.isfile(target_path):
+        return {}
+    with open(target_path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    return {str(k): [str(t) for t in v] for k, v in data.items() if isinstance(v, list)}

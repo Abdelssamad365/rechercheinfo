@@ -13,7 +13,7 @@ Each model is stored in 3 physical representations:
 """
 
 import math
-from typing import Any, Dict, List, Set, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 
 # Materialize explicit 0.0 matrix entries up to 500k cells so RAM profiling reflects
@@ -34,23 +34,27 @@ def paginate(items: List[Any], page: int, page_size: int) -> List[Any]:
 
 
 class ModelIndexData:
-    """Stores the 3 physical index structures for a single weighting model."""
+    """Stores the 3 physical index structures (plus sparse vector norms) for one model."""
 
     def __init__(self, name: str):
         self.name = name
         self.doc_term: Dict[str, Dict[str, float]] = {}
         self.term_doc: Dict[str, Dict[str, float]] = {}
         self.inverted_index: Dict[str, List[Tuple[str, float]]] = {}
+        self.doc_norms_sq: Dict[str, float] = {}
 
 
 class MultiModelIndex:
     """Constructs and queries BoW, F, TF, and TF-IDF indexes across 3 structures."""
 
-    def __init__(self):
+    def __init__(self, idf_mode: str = "log10_smooth", round_digits: Optional[int] = 4):
+        self.idf_mode: str = idf_mode
+        self.round_digits: Optional[int] = round_digits
         self.doc_ids: List[str] = []
         self.vocabulary: List[str] = []
         self.term_doc_freq: Dict[str, int] = {}
         self.doc_max_tf: Dict[str, int] = {}
+        self.idf_scores: Dict[str, float] = {}
 
         self.models: Dict[str, ModelIndexData] = {
             "bow": ModelIndexData("Bag of Words (Binary)"),
@@ -79,6 +83,7 @@ class MultiModelIndex:
                 model.doc_term = {d: {} for d in self.doc_ids}
                 model.term_doc = {t: {} for t in self.vocabulary}
             model.inverted_index = {t: [] for t in self.vocabulary}
+            model.doc_norms_sq = {d: 0.0 for d in self.doc_ids}
 
     def set_weight(self, model_key: str, doc_id: str, term: str, weight: float) -> None:
         """Writes `weight` into both matrix orientations for `model_key`."""
@@ -87,14 +92,23 @@ class MultiModelIndex:
         model.term_doc.setdefault(term, {})[doc_id] = weight
 
     @staticmethod
-    def compute_weights(raw_count: int, max_tf: int, idf_score: float) -> Dict[str, float]:
+    def compute_weights(
+        raw_count: int,
+        max_tf: int,
+        idf_score: float,
+        round_digits: Optional[int] = 4,
+    ) -> Dict[str, float]:
         """Computes all 4 IR weighting models for a single `(term, document)` pair."""
-        tf = round(raw_count / max(max_tf, 1), 4)
+        tf = raw_count / max(max_tf, 1)
+        tfidf = tf * idf_score
+        if round_digits is not None:
+            tf = round(tf, round_digits)
+            tfidf = round(tfidf, round_digits)
         return {
             "bow": 1.0,
             "f": float(raw_count),
             "tf": tf,
-            "tfidf": round(tf * idf_score, 4),
+            "tfidf": tfidf,
         }
 
     def _count_corpus_terms(
@@ -123,12 +137,26 @@ class MultiModelIndex:
         return raw_counts
 
     def _compute_idf_scores(self) -> Dict[str, float]:
-        """Computes `IDF(t) = log10(1 + N / df(t))` for every vocabulary term."""
+        """Computes IDF scores (`log2(N / df)` or smoothed `log10(1 + N / df)`)."""
         n_docs = float(self.num_documents)
+        if self.idf_mode == "log2":
+            return {
+                term: (math.log2(n_docs / df) if df > 0 else 0.0)
+                for term, df in self.term_doc_freq.items()
+            }
         return {
             term: (math.log10(1.0 + n_docs / df) if df > 0 else 0.0)
             for term, df in self.term_doc_freq.items()
         }
+
+    def recompute_norms_from_inverted(self) -> None:
+        """Computes squared L2 document norms solely from inverted posting lists."""
+        for model in self.models.values():
+            norms: Dict[str, float] = {d: 0.0 for d in self.doc_ids}
+            for postings in model.inverted_index.values():
+                for doc_id, weight in postings:
+                    norms[doc_id] = norms.get(doc_id, 0.0) + (weight * weight)
+            model.doc_norms_sq = norms
 
     def build(self, processed_corpus: Dict[str, List[str]]) -> None:
         """Builds all 4 weighting models across Doc-Term, Term-Doc, and Posting Lists."""
@@ -137,18 +165,26 @@ class MultiModelIndex:
             return
 
         raw_counts = self._count_corpus_terms(processed_corpus)
-        idf_scores = self._compute_idf_scores()
+        self.idf_scores = self._compute_idf_scores()
         self.init_model_structures()
 
         # Iterate documents in sorted ID order so posting lists stay naturally sorted
         for doc_id in self.doc_ids:
             max_tf = self.doc_max_tf.get(doc_id, 1)
             for term, count in raw_counts[doc_id].items():
-                weights = self.compute_weights(count, max_tf, idf_scores[term])
+                weights = self.compute_weights(
+                    count,
+                    max_tf,
+                    self.idf_scores[term],
+                    round_digits=self.round_digits,
+                )
                 for model_key, weight in weights.items():
                     self.set_weight(model_key, doc_id, term, weight)
                     if weight > 0:
                         self.models[model_key].inverted_index[term].append((doc_id, weight))
+                        self.models[model_key].doc_norms_sq[doc_id] = (
+                            self.models[model_key].doc_norms_sq.get(doc_id, 0.0) + (weight * weight)
+                        )
 
     def get_matrix_slice(
         self,

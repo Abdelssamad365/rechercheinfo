@@ -1,0 +1,3764 @@
+{
+  "5": [
+    "grain",
+    "wheat",
+    "corn",
+    "barley",
+    "oat",
+    "sorghum"
+  ],
+  "6": [
+    "veg-oil",
+    "linseed",
+    "lin-oil",
+    "soy-oil",
+    "sun-oil",
+    "soybean",
+    "oilseed",
+    "corn",
+    "sunseed",
+    "grain",
+    "sorghum",
+    "wheat"
+  ],
+  "9": [
+    "earn"
+  ],
+  "10": [
+    "acq"
+  ],
+  "11": [
+    "earn"
+  ],
+  "12": [
+    "earn",
+    "acq"
+  ],
+  "13": [
+    "earn"
+  ],
+  "14": [
+    "earn"
+  ],
+  "18": [
+    "earn"
+  ],
+  "19": [
+    "wheat",
+    "grain"
+  ],
+  "23": [
+    "earn"
+  ],
+  "24": [
+    "earn"
+  ],
+  "27": [
+    "earn"
+  ],
+  "36": [
+    "earn"
+  ],
+  "37": [
+    "earn"
+  ],
+  "38": [
+    "earn"
+  ],
+  "40": [
+    "earn"
+  ],
+  "41": [
+    "earn"
+  ],
+  "44": [
+    "acq",
+    "ship"
+  ],
+  "45": [
+    "acq"
+  ],
+  "47": [
+    "trade"
+  ],
+  "49": [
+    "ship"
+  ],
+  "50": [
+    "earn"
+  ],
+  "53": [
+    "earn"
+  ],
+  "56": [
+    "earn"
+  ],
+  "57": [
+    "grain",
+    "corn"
+  ],
+  "59": [
+    "ship"
+  ],
+  "64": [
+    "earn"
+  ],
+  "65": [
+    "earn"
+  ],
+  "66": [
+    "earn"
+  ],
+  "68": [
+    "acq"
+  ],
+  "71": [
+    "earn"
+  ],
+  "74": [
+    "earn"
+  ],
+  "82": [
+    "earn"
+  ],
+  "83": [
+    "earn"
+  ],
+  "85": [
+    "earn"
+  ],
+  "86": [
+    "earn"
+  ],
+  "87": [
+    "earn"
+  ],
+  "89": [
+    "earn"
+  ],
+  "93": [
+    "earn"
+  ],
+  "96": [
+    "acq"
+  ],
+  "97": [
+    "grain",
+    "wheat",
+    "corn",
+    "oat",
+    "rye",
+    "sorghum",
+    "soybean",
+    "oilseed"
+  ],
+  "98": [
+    "earn"
+  ],
+  "106": [
+    "grain",
+    "ship"
+  ],
+  "108": [
+    "earn"
+  ],
+  "110": [
+    "acq"
+  ],
+  "113": [
+    "earn"
+  ],
+  "123": [
+    "earn"
+  ],
+  "124": [
+    "grain"
+  ],
+  "125": [
+    "acq"
+  ],
+  "126": [
+    "earn"
+  ],
+  "127": [
+    "crude"
+  ],
+  "128": [
+    "acq"
+  ],
+  "129": [
+    "earn"
+  ],
+  "130": [
+    "earn"
+  ],
+  "134": [
+    "acq"
+  ],
+  "135": [
+    "acq"
+  ],
+  "136": [
+    "grain"
+  ],
+  "138": [
+    "earn"
+  ],
+  "139": [
+    "earn"
+  ],
+  "140": [
+    "earn"
+  ],
+  "142": [
+    "earn"
+  ],
+  "143": [
+    "earn"
+  ],
+  "144": [
+    "crude"
+  ],
+  "145": [
+    "earn"
+  ],
+  "146": [
+    "earn"
+  ],
+  "147": [
+    "earn"
+  ],
+  "151": [
+    "earn"
+  ],
+  "152": [
+    "earn"
+  ],
+  "153": [
+    "acq"
+  ],
+  "157": [
+    "acq"
+  ],
+  "160": [
+    "earn"
+  ],
+  "162": [
+    "acq"
+  ],
+  "163": [
+    "earn"
+  ],
+  "164": [
+    "earn"
+  ],
+  "165": [
+    "earn"
+  ],
+  "166": [
+    "earn"
+  ],
+  "167": [
+    "earn"
+  ],
+  "168": [
+    "earn"
+  ],
+  "169": [
+    "earn"
+  ],
+  "180": [
+    "grain",
+    "wheat"
+  ],
+  "183": [
+    "earn"
+  ],
+  "185": [
+    "acq"
+  ],
+  "186": [
+    "acq"
+  ],
+  "187": [
+    "earn"
+  ],
+  "189": [
+    "crude"
+  ],
+  "191": [
+    "crude"
+  ],
+  "193": [
+    "grain",
+    "corn"
+  ],
+  "194": [
+    "crude"
+  ],
+  "196": [
+    "earn"
+  ],
+  "197": [
+    "grain",
+    "corn",
+    "oat"
+  ],
+  "199": [
+    "acq"
+  ],
+  "201": [
+    "earn"
+  ],
+  "202": [
+    "earn"
+  ],
+  "210": [
+    "earn"
+  ],
+  "211": [
+    "crude"
+  ],
+  "212": [
+    "earn"
+  ],
+  "214": [
+    "earn"
+  ],
+  "221": [
+    "money-fx",
+    "interest"
+  ],
+  "225": [
+    "interest"
+  ],
+  "228": [
+    "grain",
+    "rice"
+  ],
+  "233": [
+    "interest"
+  ],
+  "235": [
+    "grain",
+    "wheat",
+    "rice",
+    "veg-oil",
+    "soybean",
+    "sugar",
+    "rubber",
+    "copra-cake",
+    "corn",
+    "palm-oil",
+    "palmkernel",
+    "coffee",
+    "tea",
+    "plywood",
+    "soy-meal",
+    "cotton"
+  ],
+  "236": [
+    "crude"
+  ],
+  "237": [
+    "crude"
+  ],
+  "241": [
+    "grain",
+    "wheat"
+  ],
+  "242": [
+    "crude"
+  ],
+  "246": [
+    "crude"
+  ],
+  "247": [
+    "money-fx"
+  ],
+  "248": [
+    "crude"
+  ],
+  "253": [
+    "grain",
+    "wheat"
+  ],
+  "254": [
+    "grain",
+    "wheat"
+  ],
+  "256": [
+    "money-fx"
+  ],
+  "260": [
+    "acq"
+  ],
+  "271": [
+    "trade"
+  ],
+  "273": [
+    "crude"
+  ],
+  "279": [
+    "earn"
+  ],
+  "281": [
+    "ship"
+  ],
+  "296": [
+    "money-fx",
+    "interest"
+  ],
+  "298": [
+    "acq"
+  ],
+  "299": [
+    "earn"
+  ],
+  "302": [
+    "acq"
+  ],
+  "304": [
+    "acq"
+  ],
+  "307": [
+    "money-fx",
+    "interest"
+  ],
+  "312": [
+    "trade",
+    "bop"
+  ],
+  "315": [
+    "acq"
+  ],
+  "317": [
+    "earn"
+  ],
+  "322": [
+    "interest"
+  ],
+  "327": [
+    "meal-feed",
+    "soy-meal",
+    "tapioca",
+    "grain",
+    "corn",
+    "cornglutenfeed",
+    "citruspulp",
+    "oilseed",
+    "rapeseed",
+    "rape-meal"
+  ],
+  "331": [
+    "acq"
+  ],
+  "334": [
+    "acq"
+  ],
+  "336": [
+    "money-fx",
+    "interest"
+  ],
+  "338": [
+    "trade"
+  ],
+  "341": [
+    "money-fx",
+    "interest"
+  ],
+  "342": [
+    "trade"
+  ],
+  "345": [
+    "earn"
+  ],
+  "349": [
+    "crude"
+  ],
+  "352": [
+    "crude"
+  ],
+  "353": [
+    "crude"
+  ],
+  "354": [
+    "trade"
+  ],
+  "356": [
+    "earn"
+  ],
+  "361": [
+    "acq"
+  ],
+  "362": [
+    "acq"
+  ],
+  "366": [
+    "acq"
+  ],
+  "368": [
+    "crude",
+    "ship"
+  ],
+  "369": [
+    "acq"
+  ],
+  "371": [
+    "acq"
+  ],
+  "372": [
+    "acq"
+  ],
+  "376": [
+    "acq"
+  ],
+  "378": [
+    "earn"
+  ],
+  "379": [
+    "acq"
+  ],
+  "381": [
+    "earn"
+  ],
+  "383": [
+    "acq"
+  ],
+  "387": [
+    "acq"
+  ],
+  "388": [
+    "earn"
+  ],
+  "389": [
+    "acq"
+  ],
+  "390": [
+    "earn"
+  ],
+  "392": [
+    "earn"
+  ],
+  "393": [
+    "acq"
+  ],
+  "395": [
+    "grain",
+    "wheat",
+    "corn",
+    "barley"
+  ],
+  "396": [
+    "earn"
+  ],
+  "398": [
+    "acq"
+  ],
+  "399": [
+    "earn"
+  ],
+  "400": [
+    "acq"
+  ],
+  "401": [
+    "acq"
+  ],
+  "404": [
+    "earn"
+  ],
+  "405": [
+    "earn"
+  ],
+  "406": [
+    "earn"
+  ],
+  "407": [
+    "earn"
+  ],
+  "408": [
+    "acq"
+  ],
+  "409": [
+    "earn"
+  ],
+  "410": [
+    "earn"
+  ],
+  "411": [
+    "money-fx",
+    "interest"
+  ],
+  "418": [
+    "acq"
+  ],
+  "420": [
+    "earn"
+  ],
+  "422": [
+    "earn"
+  ],
+  "423": [
+    "earn"
+  ],
+  "424": [
+    "acq"
+  ],
+  "425": [
+    "grain",
+    "wheat",
+    "wool",
+    "dlr"
+  ],
+  "435": [
+    "earn"
+  ],
+  "436": [
+    "acq"
+  ],
+  "438": [
+    "earn"
+  ],
+  "439": [
+    "earn"
+  ],
+  "440": [
+    "acq"
+  ],
+  "441": [
+    "acq"
+  ],
+  "442": [
+    "acq"
+  ],
+  "447": [
+    "acq"
+  ],
+  "448": [
+    "gold",
+    "acq",
+    "platinum"
+  ],
+  "449": [
+    "earn"
+  ],
+  "455": [
+    "earn"
+  ],
+  "456": [
+    "earn"
+  ],
+  "459": [
+    "crude"
+  ],
+  "461": [
+    "earn"
+  ],
+  "464": [
+    "earn"
+  ],
+  "466": [
+    "earn"
+  ],
+  "467": [
+    "acq"
+  ],
+  "470": [
+    "earn"
+  ],
+  "473": [
+    "earn",
+    "acq"
+  ],
+  "474": [
+    "acq"
+  ],
+  "475": [
+    "money-fx",
+    "interest"
+  ],
+  "478": [
+    "acq"
+  ],
+  "480": [
+    "earn"
+  ],
+  "483": [
+    "earn"
+  ],
+  "484": [
+    "earn"
+  ],
+  "489": [
+    "crude"
+  ],
+  "490": [
+    "earn"
+  ],
+  "494": [
+    "earn"
+  ],
+  "496": [
+    "acq"
+  ],
+  "497": [
+    "acq"
+  ],
+  "498": [
+    "acq"
+  ],
+  "501": [
+    "grain",
+    "corn",
+    "wheat",
+    "barley"
+  ],
+  "502": [
+    "crude"
+  ],
+  "504": [
+    "acq"
+  ],
+  "505": [
+    "acq"
+  ],
+  "506": [
+    "earn"
+  ],
+  "508": [
+    "earn"
+  ],
+  "509": [
+    "earn"
+  ],
+  "511": [
+    "crude"
+  ],
+  "512": [
+    "earn"
+  ],
+  "513": [
+    "earn"
+  ],
+  "514": [
+    "earn"
+  ],
+  "516": [
+    "grain",
+    "corn"
+  ],
+  "517": [
+    "earn"
+  ],
+  "518": [
+    "ship"
+  ],
+  "519": [
+    "money-fx",
+    "interest"
+  ],
+  "521": [
+    "earn"
+  ],
+  "522": [
+    "money-fx",
+    "interest"
+  ],
+  "524": [
+    "earn"
+  ],
+  "528": [
+    "earn"
+  ],
+  "529": [
+    "earn"
+  ],
+  "530": [
+    "earn"
+  ],
+  "531": [
+    "earn"
+  ],
+  "532": [
+    "acq"
+  ],
+  "533": [
+    "earn"
+  ],
+  "534": [
+    "earn"
+  ],
+  "535": [
+    "earn"
+  ],
+  "536": [
+    "earn"
+  ],
+  "538": [
+    "earn"
+  ],
+  "539": [
+    "earn"
+  ],
+  "541": [
+    "earn"
+  ],
+  "543": [
+    "crude"
+  ],
+  "545": [
+    "acq"
+  ],
+  "546": [
+    "earn"
+  ],
+  "547": [
+    "acq"
+  ],
+  "548": [
+    "earn"
+  ],
+  "550": [
+    "acq"
+  ],
+  "551": [
+    "acq"
+  ],
+  "552": [
+    "earn"
+  ],
+  "553": [
+    "acq"
+  ],
+  "554": [
+    "earn"
+  ],
+  "555": [
+    "earn"
+  ],
+  "557": [
+    "earn"
+  ],
+  "558": [
+    "acq"
+  ],
+  "559": [
+    "acq"
+  ],
+  "560": [
+    "earn"
+  ],
+  "677": [
+    "ship"
+  ],
+  "679": [
+    "acq"
+  ],
+  "680": [
+    "earn"
+  ],
+  "682": [
+    "acq"
+  ],
+  "686": [
+    "earn"
+  ],
+  "687": [
+    "earn"
+  ],
+  "689": [
+    "earn"
+  ],
+  "690": [
+    "earn"
+  ],
+  "691": [
+    "earn"
+  ],
+  "692": [
+    "earn"
+  ],
+  "693": [
+    "earn"
+  ],
+  "694": [
+    "oilseed",
+    "grain",
+    "soybean",
+    "wheat",
+    "corn"
+  ],
+  "695": [
+    "earn"
+  ],
+  "696": [
+    "earn"
+  ],
+  "698": [
+    "earn"
+  ],
+  "699": [
+    "earn"
+  ],
+  "700": [
+    "earn"
+  ],
+  "701": [
+    "earn"
+  ],
+  "702": [
+    "earn"
+  ],
+  "703": [
+    "acq"
+  ],
+  "704": [
+    "crude"
+  ],
+  "706": [
+    "acq"
+  ],
+  "707": [
+    "earn"
+  ],
+  "708": [
+    "crude",
+    "nat-gas"
+  ],
+  "709": [
+    "acq"
+  ],
+  "712": [
+    "acq"
+  ],
+  "714": [
+    "acq"
+  ],
+  "715": [
+    "earn"
+  ],
+  "718": [
+    "trade"
+  ],
+  "722": [
+    "earn"
+  ],
+  "724": [
+    "acq"
+  ],
+  "725": [
+    "acq"
+  ],
+  "728": [
+    "earn"
+  ],
+  "730": [
+    "earn",
+    "acq"
+  ],
+  "731": [
+    "earn"
+  ],
+  "732": [
+    "acq"
+  ],
+  "733": [
+    "acq"
+  ],
+  "734": [
+    "earn"
+  ],
+  "735": [
+    "acq"
+  ],
+  "736": [
+    "acq"
+  ],
+  "739": [
+    "earn"
+  ],
+  "741": [
+    "acq"
+  ],
+  "742": [
+    "grain",
+    "wheat"
+  ],
+  "743": [
+    "earn"
+  ],
+  "745": [
+    "acq"
+  ],
+  "748": [
+    "acq"
+  ],
+  "756": [
+    "earn"
+  ],
+  "757": [
+    "acq"
+  ],
+  "758": [
+    "earn"
+  ],
+  "762": [
+    "acq"
+  ],
+  "764": [
+    "acq"
+  ],
+  "767": [
+    "acq"
+  ],
+  "768": [
+    "acq"
+  ],
+  "773": [
+    "earn"
+  ],
+  "774": [
+    "earn"
+  ],
+  "776": [
+    "earn"
+  ],
+  "778": [
+    "earn"
+  ],
+  "780": [
+    "earn"
+  ],
+  "781": [
+    "earn"
+  ],
+  "783": [
+    "earn"
+  ],
+  "787": [
+    "acq"
+  ],
+  "791": [
+    "crude"
+  ],
+  "797": [
+    "acq"
+  ],
+  "811": [
+    "earn"
+  ],
+  "817": [
+    "earn"
+  ],
+  "818": [
+    "earn"
+  ],
+  "820": [
+    "acq"
+  ],
+  "828": [
+    "earn"
+  ],
+  "835": [
+    "crude"
+  ],
+  "836": [
+    "acq"
+  ],
+  "837": [
+    "earn"
+  ],
+  "840": [
+    "acq"
+  ],
+  "843": [
+    "gnp",
+    "trade"
+  ],
+  "844": [
+    "acq"
+  ],
+  "846": [
+    "earn"
+  ],
+  "848": [
+    "earn"
+  ],
+  "849": [
+    "acq"
+  ],
+  "850": [
+    "acq"
+  ],
+  "851": [
+    "acq"
+  ],
+  "852": [
+    "earn"
+  ],
+  "853": [
+    "acq"
+  ],
+  "855": [
+    "grain",
+    "oat",
+    "corn",
+    "oilseed",
+    "soybean"
+  ],
+  "856": [
+    "grain",
+    "wheat"
+  ],
+  "857": [
+    "ship"
+  ],
+  "859": [
+    "earn"
+  ],
+  "861": [
+    "earn"
+  ],
+  "865": [
+    "earn"
+  ],
+  "866": [
+    "earn"
+  ],
+  "868": [
+    "earn"
+  ],
+  "872": [
+    "money-fx",
+    "yen",
+    "dlr"
+  ],
+  "873": [
+    "crude"
+  ],
+  "874": [
+    "grain",
+    "wheat"
+  ],
+  "879": [
+    "earn"
+  ],
+  "882": [
+    "acq"
+  ],
+  "883": [
+    "earn"
+  ],
+  "886": [
+    "earn"
+  ],
+  "887": [
+    "earn"
+  ],
+  "894": [
+    "trade"
+  ],
+  "899": [
+    "earn"
+  ],
+  "900": [
+    "interest"
+  ],
+  "901": [
+    "interest"
+  ],
+  "903": [
+    "money-fx"
+  ],
+  "904": [
+    "acq"
+  ],
+  "913": [
+    "money-fx",
+    "interest"
+  ],
+  "915": [
+    "money-fx",
+    "saudriyal"
+  ],
+  "918": [
+    "crude"
+  ],
+  "920": [
+    "earn"
+  ],
+  "921": [
+    "earn",
+    "alum"
+  ],
+  "922": [
+    "earn"
+  ],
+  "924": [
+    "trade"
+  ],
+  "925": [
+    "trade"
+  ],
+  "926": [
+    "interest",
+    "money-fx"
+  ],
+  "930": [
+    "crude"
+  ],
+  "932": [
+    "acq"
+  ],
+  "938": [
+    "earn",
+    "alum"
+  ],
+  "939": [
+    "acq"
+  ],
+  "941": [
+    "acq"
+  ],
+  "942": [
+    "interest",
+    "money-fx"
+  ],
+  "943": [
+    "money-fx",
+    "interest"
+  ],
+  "945": [
+    "crude"
+  ],
+  "949": [
+    "earn"
+  ],
+  "952": [
+    "crude"
+  ],
+  "953": [
+    "money-fx",
+    "interest"
+  ],
+  "960": [
+    "acq"
+  ],
+  "963": [
+    "acq"
+  ],
+  "968": [
+    "earn"
+  ],
+  "969": [
+    "ship"
+  ],
+  "971": [
+    "earn"
+  ],
+  "976": [
+    "earn"
+  ],
+  "978": [
+    "acq"
+  ],
+  "981": [
+    "earn"
+  ],
+  "982": [
+    "acq"
+  ],
+  "983": [
+    "earn"
+  ],
+  "984": [
+    "earn"
+  ],
+  "985": [
+    "acq"
+  ],
+  "986": [
+    "earn"
+  ],
+  "988": [
+    "earn",
+    "crude"
+  ],
+  "991": [
+    "trade"
+  ],
+  "995": [
+    "earn"
+  ],
+  "998": [
+    "earn"
+  ],
+  "999": [
+    "money-fx",
+    "interest"
+  ],
+  "1000": [
+    "acq"
+  ],
+  "1003": [
+    "earn"
+  ],
+  "1007": [
+    "earn"
+  ],
+  "1008": [
+    "money-fx",
+    "interest"
+  ],
+  "1009": [
+    "earn"
+  ],
+  "1010": [
+    "earn"
+  ],
+  "1011": [
+    "earn"
+  ],
+  "1013": [
+    "earn"
+  ],
+  "1015": [
+    "earn"
+  ],
+  "1016": [
+    "earn"
+  ],
+  "1017": [
+    "earn"
+  ],
+  "1019": [
+    "earn"
+  ],
+  "1020": [
+    "acq"
+  ],
+  "1022": [
+    "trade"
+  ],
+  "1024": [
+    "earn"
+  ],
+  "1026": [
+    "coffee",
+    "crude"
+  ],
+  "1029": [
+    "acq"
+  ],
+  "1032": [
+    "acq"
+  ],
+  "1033": [
+    "earn"
+  ],
+  "1039": [
+    "acq"
+  ],
+  "1044": [
+    "earn"
+  ],
+  "1047": [
+    "earn"
+  ],
+  "1052": [
+    "ship"
+  ],
+  "1057": [
+    "grain",
+    "wheat"
+  ],
+  "1059": [
+    "earn"
+  ],
+  "1063": [
+    "earn"
+  ],
+  "1065": [
+    "earn"
+  ],
+  "1066": [
+    "earn"
+  ],
+  "1067": [
+    "grain",
+    "wheat",
+    "barley"
+  ],
+  "1069": [
+    "grain",
+    "wheat"
+  ],
+  "1070": [
+    "earn"
+  ],
+  "1071": [
+    "earn"
+  ],
+  "1074": [
+    "acq"
+  ],
+  "1076": [
+    "acq"
+  ],
+  "1078": [
+    "interest"
+  ],
+  "1080": [
+    "earn"
+  ],
+  "1084": [
+    "earn"
+  ],
+  "1087": [
+    "earn"
+  ],
+  "1088": [
+    "money-fx"
+  ],
+  "1090": [
+    "earn"
+  ],
+  "1091": [
+    "earn"
+  ],
+  "1094": [
+    "grain",
+    "wheat"
+  ],
+  "1096": [
+    "earn"
+  ],
+  "1099": [
+    "acq"
+  ],
+  "1101": [
+    "earn"
+  ],
+  "1103": [
+    "acq"
+  ],
+  "1104": [
+    "acq"
+  ],
+  "1105": [
+    "earn"
+  ],
+  "1108": [
+    "earn"
+  ],
+  "1109": [
+    "earn"
+  ],
+  "1111": [
+    "earn"
+  ],
+  "1112": [
+    "money-fx",
+    "interest"
+  ],
+  "1117": [
+    "earn"
+  ],
+  "1118": [
+    "acq"
+  ],
+  "1120": [
+    "interest"
+  ],
+  "1122": [
+    "earn"
+  ],
+  "1123": [
+    "acq"
+  ],
+  "1124": [
+    "earn"
+  ],
+  "1125": [
+    "interest"
+  ],
+  "1128": [
+    "earn"
+  ],
+  "1131": [
+    "grain",
+    "corn",
+    "sorghum"
+  ],
+  "1134": [
+    "earn"
+  ],
+  "1135": [
+    "earn"
+  ],
+  "1137": [
+    "earn"
+  ],
+  "1138": [
+    "earn"
+  ],
+  "1152": [
+    "earn"
+  ],
+  "1153": [
+    "acq"
+  ],
+  "1154": [
+    "money-fx",
+    "interest"
+  ],
+  "1157": [
+    "earn"
+  ],
+  "1159": [
+    "acq"
+  ],
+  "1160": [
+    "earn"
+  ],
+  "1164": [
+    "acq"
+  ],
+  "1167": [
+    "earn"
+  ],
+  "1169": [
+    "earn"
+  ],
+  "1170": [
+    "earn"
+  ],
+  "1173": [
+    "earn"
+  ],
+  "1176": [
+    "earn"
+  ],
+  "1177": [
+    "earn"
+  ],
+  "1178": [
+    "earn"
+  ],
+  "1181": [
+    "earn"
+  ],
+  "1182": [
+    "earn"
+  ],
+  "1185": [
+    "grain",
+    "wheat"
+  ],
+  "1188": [
+    "earn"
+  ],
+  "1191": [
+    "earn"
+  ],
+  "1192": [
+    "earn"
+  ],
+  "1193": [
+    "earn"
+  ],
+  "1197": [
+    "trade"
+  ],
+  "1198": [
+    "earn"
+  ],
+  "1199": [
+    "trade"
+  ],
+  "1200": [
+    "earn"
+  ],
+  "1201": [
+    "trade"
+  ],
+  "1203": [
+    "acq"
+  ],
+  "1205": [
+    "earn"
+  ],
+  "1208": [
+    "earn"
+  ],
+  "1209": [
+    "acq"
+  ],
+  "1210": [
+    "trade"
+  ],
+  "1213": [
+    "acq"
+  ],
+  "1215": [
+    "meal-feed",
+    "soy-meal",
+    "grain",
+    "corn"
+  ],
+  "1217": [
+    "acq"
+  ],
+  "1220": [
+    "acq"
+  ],
+  "1225": [
+    "earn"
+  ],
+  "1226": [
+    "trade"
+  ],
+  "1257": [
+    "grain",
+    "wheat",
+    "ship"
+  ],
+  "1268": [
+    "grain",
+    "corn"
+  ],
+  "1273": [
+    "grain",
+    "corn"
+  ],
+  "1295": [
+    "grain",
+    "wheat"
+  ],
+  "1306": [
+    "crude"
+  ],
+  "1324": [
+    "crude"
+  ],
+  "1331": [
+    "crude"
+  ],
+  "1335": [
+    "crude"
+  ],
+  "1343": [
+    "crude"
+  ],
+  "1347": [
+    "trade"
+  ],
+  "1356": [
+    "trade"
+  ],
+  "1369": [
+    "grain",
+    "corn",
+    "sorghum"
+  ],
+  "1377": [
+    "grain",
+    "wheat"
+  ],
+  "1385": [
+    "wheat",
+    "corn"
+  ],
+  "1387": [
+    "crude"
+  ],
+  "1388": [
+    "grain",
+    "wheat"
+  ],
+  "1395": [
+    "grain",
+    "corn"
+  ],
+  "1396": [
+    "grain",
+    "wheat"
+  ],
+  "1399": [
+    "grain",
+    "corn"
+  ],
+  "1405": [
+    "grain",
+    "cotton",
+    "wheat",
+    "oat",
+    "oilseed",
+    "soybean"
+  ],
+  "1421": [
+    "money-fx",
+    "interest"
+  ],
+  "1427": [
+    "interest"
+  ],
+  "1457": [
+    "money-fx"
+  ],
+  "1478": [
+    "trade"
+  ],
+  "1499": [
+    "trade"
+  ],
+  "1503": [
+    "money-fx",
+    "interest"
+  ],
+  "1514": [
+    "dlr",
+    "money-fx"
+  ],
+  "1521": [
+    "crude"
+  ],
+  "1533": [
+    "money-fx",
+    "dlr"
+  ],
+  "1553": [
+    "interest",
+    "money-fx"
+  ],
+  "1556": [
+    "crude",
+    "ship"
+  ],
+  "1560": [
+    "money-fx",
+    "interest"
+  ],
+  "1570": [
+    "grain",
+    "wheat"
+  ],
+  "1582": [
+    "grain",
+    "corn",
+    "sorghum",
+    "oilseed",
+    "sunseed",
+    "soybean"
+  ],
+  "1588": [
+    "trade"
+  ],
+  "1590": [
+    "grain",
+    "wheat",
+    "cotton",
+    "rice"
+  ],
+  "1611": [
+    "bop",
+    "trade",
+    "gnp"
+  ],
+  "1616": [
+    "crude"
+  ],
+  "1640": [
+    "grain",
+    "wheat"
+  ],
+  "1652": [
+    "grain",
+    "barley",
+    "corn"
+  ],
+  "1656": [
+    "trade"
+  ],
+  "1661": [
+    "nat-gas",
+    "crude"
+  ],
+  "1674": [
+    "grain",
+    "wheat"
+  ],
+  "1675": [
+    "trade"
+  ],
+  "1680": [
+    "trade"
+  ],
+  "1686": [
+    "crude"
+  ],
+  "1692": [
+    "crude"
+  ],
+  "1709": [
+    "crude",
+    "nat-gas"
+  ],
+  "1711": [
+    "crude"
+  ],
+  "1723": [
+    "ship"
+  ],
+  "1724": [
+    "interest",
+    "money-fx"
+  ],
+  "1772": [
+    "livestock",
+    "carcass",
+    "trade"
+  ],
+  "1777": [
+    "grain",
+    "corn",
+    "wheat"
+  ],
+  "1792": [
+    "grain",
+    "wheat",
+    "oilseed",
+    "soybean"
+  ],
+  "1799": [
+    "crude"
+  ],
+  "1809": [
+    "trade"
+  ],
+  "1811": [
+    "money-fx",
+    "trade"
+  ],
+  "1839": [
+    "trade"
+  ],
+  "1843": [
+    "grain",
+    "corn",
+    "sorghum"
+  ],
+  "1851": [
+    "gas",
+    "crude"
+  ],
+  "1856": [
+    "crude",
+    "gas",
+    "fuel"
+  ],
+  "1863": [
+    "trade"
+  ],
+  "1871": [
+    "trade"
+  ],
+  "1875": [
+    "crude"
+  ],
+  "1878": [
+    "crude",
+    "gas"
+  ],
+  "1890": [
+    "bop",
+    "trade"
+  ],
+  "1901": [
+    "grain",
+    "wheat",
+    "ship"
+  ],
+  "1902": [
+    "ship"
+  ],
+  "1904": [
+    "ship",
+    "crude"
+  ],
+  "1907": [
+    "grain",
+    "wheat"
+  ],
+  "1909": [
+    "crude"
+  ],
+  "1916": [
+    "money-fx"
+  ],
+  "1926": [
+    "money-fx",
+    "dlr",
+    "yen"
+  ],
+  "1931": [
+    "money-fx",
+    "interest"
+  ],
+  "1932": [
+    "trade"
+  ],
+  "1940": [
+    "reserves",
+    "trade"
+  ],
+  "1943": [
+    "money-fx",
+    "interest"
+  ],
+  "1948": [
+    "crude"
+  ],
+  "1949": [
+    "money-fx"
+  ],
+  "1951": [
+    "trade"
+  ],
+  "1952": [
+    "grain",
+    "corn"
+  ],
+  "1961": [
+    "trade",
+    "bop"
+  ],
+  "1963": [
+    "trade"
+  ],
+  "1964": [
+    "trade",
+    "bop"
+  ],
+  "1967": [
+    "money-fx",
+    "interest"
+  ],
+  "1970": [
+    "grain",
+    "potato",
+    "wheat",
+    "barley",
+    "meal-feed",
+    "soy-meal",
+    "hog",
+    "carcass",
+    "livestock"
+  ],
+  "1971": [
+    "interest"
+  ],
+  "1976": [
+    "money-fx",
+    "interest"
+  ],
+  "1980": [
+    "crude",
+    "ship"
+  ],
+  "1982": [
+    "money-fx",
+    "interest"
+  ],
+  "1983": [
+    "money-fx"
+  ],
+  "1990": [
+    "crude"
+  ],
+  "1995": [
+    "interest"
+  ],
+  "2003": [
+    "grain",
+    "wheat"
+  ],
+  "2004": [
+    "crude"
+  ],
+  "2007": [
+    "crude",
+    "nat-gas"
+  ],
+  "2008": [
+    "grain",
+    "wheat"
+  ],
+  "2012": [
+    "ship"
+  ],
+  "2022": [
+    "money-fx",
+    "interest"
+  ],
+  "2025": [
+    "money-fx"
+  ],
+  "2044": [
+    "grain",
+    "wheat",
+    "barley",
+    "corn"
+  ],
+  "2046": [
+    "crude"
+  ],
+  "2061": [
+    "earn",
+    "crude"
+  ],
+  "2064": [
+    "interest"
+  ],
+  "2074": [
+    "grain",
+    "wheat",
+    "copper"
+  ],
+  "2095": [
+    "grain",
+    "wheat"
+  ],
+  "2121": [
+    "crude"
+  ],
+  "2155": [
+    "interest"
+  ],
+  "2169": [
+    "grain",
+    "wheat"
+  ],
+  "2172": [
+    "grain",
+    "barley",
+    "wheat",
+    "corn",
+    "oilseed",
+    "rapeseed"
+  ],
+  "2174": [
+    "crude"
+  ],
+  "2175": [
+    "crude"
+  ],
+  "2178": [
+    "money-fx",
+    "yen"
+  ],
+  "2181": [
+    "money-fx",
+    "dlr"
+  ],
+  "2183": [
+    "grain",
+    "corn"
+  ],
+  "2187": [
+    "crude",
+    "ship"
+  ],
+  "2190": [
+    "money-fx",
+    "dlr",
+    "yen"
+  ],
+  "2191": [
+    "grain",
+    "wheat",
+    "barley"
+  ],
+  "2217": [
+    "grain",
+    "wheat",
+    "barley",
+    "corn"
+  ],
+  "2223": [
+    "grain",
+    "wheat"
+  ],
+  "2228": [
+    "interest"
+  ],
+  "2231": [
+    "crude"
+  ],
+  "2264": [
+    "grain",
+    "corn"
+  ],
+  "2278": [
+    "gnp",
+    "trade"
+  ],
+  "2286": [
+    "money-fx",
+    "yen"
+  ],
+  "2310": [
+    "ship"
+  ],
+  "2326": [
+    "ship"
+  ],
+  "2327": [
+    "money-fx",
+    "dlr"
+  ],
+  "2336": [
+    "trade"
+  ],
+  "2352": [
+    "trade",
+    "money-fx"
+  ],
+  "2354": [
+    "money-fx",
+    "dlr",
+    "yen"
+  ],
+  "2358": [
+    "interest"
+  ],
+  "2359": [
+    "trade",
+    "sugar",
+    "cotton",
+    "groundnut",
+    "oilseed"
+  ],
+  "2367": [
+    "grain",
+    "wheat"
+  ],
+  "2382": [
+    "grain",
+    "wheat",
+    "corn",
+    "soybean",
+    "oilseed"
+  ],
+  "2383": [
+    "crude"
+  ],
+  "2406": [
+    "money-fx",
+    "can"
+  ],
+  "2417": [
+    "trade"
+  ],
+  "2425": [
+    "grain",
+    "wheat"
+  ],
+  "2436": [
+    "grain",
+    "corn"
+  ],
+  "2449": [
+    "crude"
+  ],
+  "2452": [
+    "money-fx",
+    "dlr"
+  ],
+  "2456": [
+    "grain",
+    "corn",
+    "oilseed",
+    "soybean",
+    "veg-oil",
+    "soy-oil",
+    "meal-feed",
+    "soy-meal",
+    "cotton"
+  ],
+  "2499": [
+    "trade"
+  ],
+  "2508": [
+    "grain",
+    "wheat"
+  ],
+  "2511": [
+    "trade",
+    "crude",
+    "nat-gas"
+  ],
+  "2515": [
+    "crude",
+    "nat-gas"
+  ],
+  "2517": [
+    "crude"
+  ],
+  "2521": [
+    "coffee",
+    "oilseed",
+    "soybean",
+    "trade",
+    "sugar",
+    "cocoa"
+  ],
+  "2522": [
+    "crude"
+  ],
+  "2524": [
+    "grain",
+    "wheat"
+  ],
+  "2530": [
+    "crude"
+  ],
+  "2535": [
+    "trade",
+    "grain",
+    "wheat"
+  ],
+  "2542": [
+    "ship"
+  ],
+  "2565": [
+    "money-fx"
+  ],
+  "2576": [
+    "money-fx",
+    "interest"
+  ],
+  "2585": [
+    "crude"
+  ],
+  "2595": [
+    "grain",
+    "corn"
+  ],
+  "2599": [
+    "grain",
+    "corn"
+  ],
+  "2601": [
+    "money-fx",
+    "interest"
+  ],
+  "2617": [
+    "grain",
+    "corn"
+  ],
+  "2618": [
+    "jobs",
+    "ipi",
+    "gnp",
+    "income",
+    "trade",
+    "retail"
+  ],
+  "2620": [
+    "trade"
+  ],
+  "2622": [
+    "trade"
+  ],
+  "2623": [
+    "dlr",
+    "money-fx"
+  ],
+  "2626": [
+    "money-fx",
+    "interest"
+  ],
+  "2633": [
+    "dlr",
+    "money-fx"
+  ],
+  "2635": [
+    "ship"
+  ],
+  "2648": [
+    "trade"
+  ],
+  "2678": [
+    "money-fx",
+    "interest"
+  ],
+  "2681": [
+    "ship"
+  ],
+  "2683": [
+    "money-fx",
+    "interest"
+  ],
+  "2688": [
+    "crude"
+  ],
+  "2697": [
+    "interest",
+    "money-fx"
+  ],
+  "2709": [
+    "interest",
+    "gnp"
+  ],
+  "2725": [
+    "interest"
+  ],
+  "2727": [
+    "grain",
+    "corn"
+  ],
+  "2741": [
+    "grain",
+    "wheat",
+    "corn"
+  ],
+  "2747": [
+    "grain",
+    "wheat"
+  ],
+  "2749": [
+    "grain",
+    "corn"
+  ],
+  "2765": [
+    "money-fx"
+  ],
+  "2767": [
+    "crude"
+  ],
+  "2775": [
+    "crude"
+  ],
+  "2777": [
+    "sugar",
+    "corn",
+    "grain"
+  ],
+  "2819": [
+    "ship"
+  ],
+  "2828": [
+    "ship",
+    "gas"
+  ],
+  "2838": [
+    "crude"
+  ],
+  "2848": [
+    "grain",
+    "corn"
+  ],
+  "2853": [
+    "ship"
+  ],
+  "2857": [
+    "grain",
+    "wheat"
+  ],
+  "2862": [
+    "trade"
+  ],
+  "2864": [
+    "grain",
+    "wheat"
+  ],
+  "2913": [
+    "grain",
+    "corn",
+    "cornglutenfeed",
+    "meal-feed"
+  ],
+  "2922": [
+    "grain",
+    "corn"
+  ],
+  "2925": [
+    "interest",
+    "crude"
+  ],
+  "2944": [
+    "ship"
+  ],
+  "2947": [
+    "grain",
+    "corn"
+  ],
+  "2952": [
+    "interest"
+  ],
+  "2955": [
+    "ship"
+  ],
+  "2957": [
+    "crude",
+    "fuel",
+    "jet"
+  ],
+  "2958": [
+    "ship"
+  ],
+  "2959": [
+    "ship"
+  ],
+  "2966": [
+    "interest",
+    "money-fx"
+  ],
+  "2968": [
+    "ship"
+  ],
+  "2970": [
+    "crude"
+  ],
+  "2971": [
+    "ship"
+  ],
+  "2973": [
+    "crude"
+  ],
+  "2979": [
+    "interest"
+  ],
+  "2985": [
+    "trade"
+  ],
+  "2993": [
+    "money-fx"
+  ],
+  "2996": [
+    "money-fx",
+    "interest"
+  ],
+  "2998": [
+    "crude"
+  ],
+  "3001": [
+    "money-fx"
+  ],
+  "3002": [
+    "money-fx",
+    "interest"
+  ],
+  "3003": [
+    "crude"
+  ],
+  "3006": [
+    "interest"
+  ],
+  "3007": [
+    "interest"
+  ],
+  "3015": [
+    "crude",
+    "nat-gas"
+  ],
+  "3017": [
+    "crude",
+    "ship"
+  ],
+  "3019": [
+    "trade",
+    "gnp",
+    "bop",
+    "dlr"
+  ],
+  "3020": [
+    "interest",
+    "money-fx",
+    "dlr"
+  ],
+  "3028": [
+    "ship"
+  ],
+  "3031": [
+    "money-fx",
+    "gnp"
+  ],
+  "3043": [
+    "interest"
+  ],
+  "3044": [
+    "money-fx",
+    "interest"
+  ],
+  "3046": [
+    "ship"
+  ],
+  "3047": [
+    "ship"
+  ],
+  "3048": [
+    "crude"
+  ],
+  "3060": [
+    "money-fx",
+    "interest"
+  ],
+  "3065": [
+    "trade",
+    "bop",
+    "money-fx",
+    "crude",
+    "gnp",
+    "dlr"
+  ],
+  "3067": [
+    "money-fx"
+  ],
+  "3068": [
+    "money-fx",
+    "interest"
+  ],
+  "3076": [
+    "money-fx",
+    "dlr",
+    "dmk"
+  ],
+  "3078": [
+    "trade"
+  ],
+  "3087": [
+    "interest"
+  ],
+  "3088": [
+    "interest"
+  ],
+  "3092": [
+    "interest"
+  ],
+  "3103": [
+    "interest"
+  ],
+  "3110": [
+    "ship"
+  ],
+  "3111": [
+    "interest"
+  ],
+  "3115": [
+    "crude"
+  ],
+  "3121": [
+    "money-fx",
+    "interest"
+  ],
+  "3122": [
+    "interest"
+  ],
+  "3128": [
+    "interest"
+  ],
+  "3131": [
+    "interest"
+  ],
+  "3132": [
+    "grain",
+    "wheat",
+    "barley"
+  ],
+  "3133": [
+    "interest"
+  ],
+  "3134": [
+    "interest"
+  ],
+  "3137": [
+    "money-fx",
+    "interest"
+  ],
+  "3138": [
+    "grain",
+    "wheat",
+    "corn"
+  ],
+  "3145": [
+    "crude",
+    "nat-gas"
+  ],
+  "3146": [
+    "crude"
+  ],
+  "3159": [
+    "money-fx"
+  ],
+  "3162": [
+    "crude"
+  ],
+  "3164": [
+    "interest",
+    "money-fx"
+  ],
+  "3169": [
+    "crude",
+    "nat-gas"
+  ],
+  "3174": [
+    "acq",
+    "crude",
+    "nat-gas"
+  ],
+  "3189": [
+    "crude"
+  ],
+  "3191": [
+    "grain",
+    "corn",
+    "sugar"
+  ],
+  "3192": [
+    "interest"
+  ],
+  "3199": [
+    "trade"
+  ],
+  "3204": [
+    "crude"
+  ],
+  "3217": [
+    "ship"
+  ],
+  "3219": [
+    "interest"
+  ],
+  "3222": [
+    "money-fx"
+  ],
+  "3253": [
+    "interest"
+  ],
+  "3256": [
+    "ship"
+  ],
+  "3259": [
+    "ship"
+  ],
+  "3267": [
+    "money-fx",
+    "dlr",
+    "trade",
+    "acq"
+  ],
+  "3272": [
+    "grain",
+    "wheat"
+  ],
+  "3282": [
+    "oilseed",
+    "soybean",
+    "grain",
+    "corn",
+    "wheat"
+  ],
+  "3283": [
+    "interest",
+    "stg"
+  ],
+  "3285": [
+    "ship"
+  ],
+  "3292": [
+    "money-fx",
+    "interest"
+  ],
+  "3299": [
+    "grain",
+    "corn",
+    "wheat",
+    "oilseed"
+  ],
+  "3303": [
+    "crude"
+  ],
+  "3306": [
+    "grain",
+    "corn"
+  ],
+  "3314": [
+    "grain",
+    "wheat"
+  ],
+  "3323": [
+    "grain",
+    "wheat"
+  ],
+  "3329": [
+    "ship"
+  ],
+  "3330": [
+    "grain",
+    "wheat",
+    "corn"
+  ],
+  "3332": [
+    "crude"
+  ],
+  "3334": [
+    "grain",
+    "wheat"
+  ],
+  "3335": [
+    "grain",
+    "wheat"
+  ],
+  "3337": [
+    "grain",
+    "corn"
+  ],
+  "3338": [
+    "trade",
+    "bop",
+    "money-fx",
+    "dlr"
+  ],
+  "3342": [
+    "crude"
+  ],
+  "3347": [
+    "ship"
+  ],
+  "3349": [
+    "ship"
+  ],
+  "3354": [
+    "crude"
+  ],
+  "3358": [
+    "grain",
+    "corn",
+    "wheat",
+    "rice"
+  ],
+  "3360": [
+    "interest"
+  ],
+  "3364": [
+    "crude"
+  ],
+  "3365": [
+    "interest"
+  ],
+  "3371": [
+    "interest"
+  ],
+  "3386": [
+    "grain",
+    "ship"
+  ],
+  "3401": [
+    "grain",
+    "wheat",
+    "corn"
+  ],
+  "3411": [
+    "gnp",
+    "cpi",
+    "money-fx"
+  ],
+  "3419": [
+    "money-fx",
+    "dlr",
+    "yen"
+  ],
+  "3421": [
+    "money-fx",
+    "dlr",
+    "yen"
+  ],
+  "3429": [
+    "grain",
+    "corn",
+    "wheat"
+  ],
+  "3433": [
+    "money-fx"
+  ],
+  "3435": [
+    "money-fx"
+  ],
+  "3440": [
+    "ship"
+  ],
+  "3441": [
+    "trade"
+  ],
+  "3442": [
+    "money-fx"
+  ],
+  "3445": [
+    "grain",
+    "wheat",
+    "rice"
+  ],
+  "3446": [
+    "trade"
+  ],
+  "3448": [
+    "interest"
+  ],
+  "3449": [
+    "interest"
+  ],
+  "3461": [
+    "money-fx"
+  ],
+  "3473": [
+    "ship"
+  ],
+  "3482": [
+    "money-fx"
+  ],
+  "3483": [
+    "money-fx"
+  ],
+  "3493": [
+    "interest",
+    "money-fx"
+  ],
+  "3504": [
+    "interest"
+  ],
+  "3512": [
+    "trade",
+    "bop"
+  ],
+  "3514": [
+    "money-fx"
+  ],
+  "3524": [
+    "money-supply",
+    "interest"
+  ],
+  "3526": [
+    "money-fx"
+  ],
+  "3528": [
+    "interest"
+  ],
+  "3532": [
+    "money-fx",
+    "yen",
+    "trade"
+  ],
+  "3533": [
+    "money-fx"
+  ],
+  "3534": [
+    "interest"
+  ],
+  "3535": [
+    "money-fx",
+    "stg",
+    "can"
+  ],
+  "3539": [
+    "interest"
+  ],
+  "3542": [
+    "interest"
+  ],
+  "3553": [
+    "trade"
+  ],
+  "3554": [
+    "money-fx"
+  ],
+  "3572": [
+    "ship"
+  ],
+  "3584": [
+    "money-fx"
+  ],
+  "3593": [
+    "trade",
+    "money-fx",
+    "cpi",
+    "reserves"
+  ],
+  "3610": [
+    "bop",
+    "trade"
+  ],
+  "3612": [
+    "money-fx"
+  ],
+  "3615": [
+    "bop",
+    "trade"
+  ],
+  "3666": [
+    "money-fx",
+    "stg"
+  ],
+  "3690": [
+    "trade",
+    "sugar"
+  ],
+  "3694": [
+    "money-fx"
+  ],
+  "3702": [
+    "interest"
+  ],
+  "3729": [
+    "money-fx"
+  ],
+  "3735": [
+    "money-fx"
+  ],
+  "3737": [
+    "grain",
+    "wheat"
+  ],
+  "3762": [
+    "interest"
+  ],
+  "3770": [
+    "trade"
+  ],
+  "3796": [
+    "ship"
+  ],
+  "3825": [
+    "interest"
+  ],
+  "3830": [
+    "ship"
+  ],
+  "3847": [
+    "grain",
+    "corn"
+  ],
+  "3855": [
+    "gas",
+    "grain",
+    "corn"
+  ],
+  "3869": [
+    "crude",
+    "ship"
+  ],
+  "3881": [
+    "grain",
+    "corn"
+  ],
+  "3897": [
+    "grain",
+    "wheat"
+  ],
+  "3902": [
+    "trade"
+  ],
+  "3904": [
+    "grain",
+    "wheat"
+  ],
+  "3913": [
+    "grain",
+    "wheat"
+  ],
+  "3931": [
+    "trade"
+  ],
+  "3949": [
+    "grain",
+    "corn"
+  ],
+  "3955": [
+    "coffee",
+    "ship"
+  ],
+  "3973": [
+    "ship"
+  ],
+  "3979": [
+    "grain",
+    "corn",
+    "soybean",
+    "oilseed"
+  ],
+  "3981": [
+    "grain",
+    "corn",
+    "sorghum",
+    "sunseed",
+    "oilseed"
+  ],
+  "3982": [
+    "interest"
+  ],
+  "4005": [
+    "interest",
+    "retail",
+    "ipi"
+  ],
+  "4026": [
+    "trade"
+  ],
+  "4027": [
+    "trade"
+  ],
+  "4031": [
+    "trade"
+  ],
+  "4047": [
+    "grain",
+    "corn"
+  ],
+  "4048": [
+    "trade"
+  ],
+  "4049": [
+    "ship",
+    "iron-steel"
+  ],
+  "4051": [
+    "ship"
+  ],
+  "4057": [
+    "grain",
+    "wheat"
+  ],
+  "4061": [
+    "ship"
+  ],
+  "4077": [
+    "grain",
+    "wheat",
+    "sugar"
+  ],
+  "4078": [
+    "bop",
+    "trade"
+  ],
+  "4084": [
+    "trade"
+  ],
+  "4090": [
+    "money-fx",
+    "interest"
+  ],
+  "4114": [
+    "trade"
+  ],
+  "4115": [
+    "trade"
+  ],
+  "4131": [
+    "money-fx",
+    "interest"
+  ],
+  "4133": [
+    "grain",
+    "corn",
+    "rice",
+    "oilseed",
+    "soybean",
+    "orange"
+  ],
+  "4156": [
+    "trade"
+  ],
+  "4158": [
+    "acq",
+    "trade"
+  ],
+  "4171": [
+    "ship",
+    "crude"
+  ],
+  "4172": [
+    "trade"
+  ],
+  "4188": [
+    "money-fx",
+    "interest"
+  ],
+  "4203": [
+    "grain",
+    "wheat",
+    "ship"
+  ],
+  "4209": [
+    "acq",
+    "ship"
+  ],
+  "4238": [
+    "trade"
+  ],
+  "4259": [
+    "trade"
+  ],
+  "4275": [
+    "money-fx",
+    "interest"
+  ],
+  "4278": [
+    "grain",
+    "wheat"
+  ],
+  "4289": [
+    "grain",
+    "corn"
+  ],
+  "4296": [
+    "grain",
+    "wheat",
+    "barley",
+    "corn"
+  ],
+  "4298": [
+    "money-fx",
+    "interest"
+  ],
+  "4328": [
+    "ship"
+  ],
+  "4345": [
+    "ship"
+  ],
+  "4356": [
+    "grain",
+    "wheat"
+  ],
+  "4382": [
+    "grain",
+    "corn",
+    "wheat"
+  ],
+  "4409": [
+    "interest"
+  ],
+  "4449": [
+    "interest"
+  ],
+  "4455": [
+    "interest"
+  ],
+  "4458": [
+    "interest"
+  ],
+  "4473": [
+    "grain",
+    "wheat"
+  ],
+  "4478": [
+    "grain",
+    "wheat"
+  ],
+  "4480": [
+    "trade"
+  ],
+  "4483": [
+    "interest"
+  ],
+  "4484": [
+    "interest"
+  ],
+  "4490": [
+    "grain",
+    "wheat",
+    "corn",
+    "oilseed",
+    "soybean"
+  ],
+  "4499": [
+    "interest"
+  ],
+  "4509": [
+    "trade"
+  ],
+  "4513": [
+    "trade"
+  ],
+  "4549": [
+    "grain",
+    "wheat",
+    "oilseed",
+    "soybean",
+    "cotton",
+    "rice"
+  ],
+  "4552": [
+    "trade"
+  ],
+  "4595": [
+    "trade"
+  ],
+  "4599": [
+    "grain",
+    "wheat",
+    "corn",
+    "oilseed",
+    "soybean"
+  ],
+  "4602": [
+    "money-supply",
+    "interest"
+  ],
+  "4617": [
+    "ship"
+  ],
+  "4629": [
+    "trade",
+    "bop"
+  ],
+  "4632": [
+    "trade"
+  ],
+  "4635": [
+    "trade"
+  ],
+  "4638": [
+    "trade"
+  ],
+  "4640": [
+    "ship"
+  ],
+  "4654": [
+    "trade"
+  ],
+  "4656": [
+    "interest"
+  ],
+  "4671": [
+    "grain",
+    "wheat"
+  ],
+  "4682": [
+    "money-fx",
+    "interest"
+  ],
+  "4696": [
+    "grain",
+    "wheat"
+  ],
+  "4711": [
+    "ship"
+  ],
+  "4717": [
+    "trade"
+  ],
+  "4735": [
+    "ship"
+  ],
+  "4739": [
+    "ship"
+  ],
+  "4740": [
+    "ship"
+  ],
+  "4778": [
+    "ship",
+    "grain"
+  ],
+  "4781": [
+    "ship"
+  ],
+  "4825": [
+    "grain",
+    "corn"
+  ],
+  "4835": [
+    "trade"
+  ],
+  "4845": [
+    "ship"
+  ],
+  "4903": [
+    "trade"
+  ],
+  "4905": [
+    "grain",
+    "corn"
+  ],
+  "4939": [
+    "grain",
+    "corn"
+  ],
+  "4953": [
+    "crude",
+    "ship"
+  ],
+  "4987": [
+    "trade"
+  ],
+  "4988": [
+    "grain",
+    "corn"
+  ],
+  "5003": [
+    "grain",
+    "corn"
+  ],
+  "5017": [
+    "grain",
+    "corn"
+  ],
+  "5033": [
+    "grain",
+    "corn"
+  ],
+  "5056": [
+    "grain",
+    "wheat"
+  ],
+  "5057": [
+    "trade"
+  ],
+  "5109": [
+    "grain",
+    "corn"
+  ],
+  "5146": [
+    "trade"
+  ],
+  "5154": [
+    "ship"
+  ],
+  "5156": [
+    "crude",
+    "ship"
+  ],
+  "5160": [
+    "trade"
+  ],
+  "5169": [
+    "trade",
+    "veg-oil"
+  ],
+  "5185": [
+    "grain",
+    "corn"
+  ],
+  "5189": [
+    "bop",
+    "trade"
+  ],
+  "5191": [
+    "ship"
+  ],
+  "5220": [
+    "trade"
+  ],
+  "5236": [
+    "trade"
+  ],
+  "5274": [
+    "trade"
+  ],
+  "5278": [
+    "trade"
+  ],
+  "5280": [
+    "money-fx",
+    "trade"
+  ],
+  "5285": [
+    "trade",
+    "veg-oil"
+  ],
+  "5288": [
+    "trade"
+  ],
+  "5292": [
+    "veg-oil",
+    "palm-oil",
+    "ship"
+  ],
+  "5330": [
+    "ship"
+  ],
+  "5338": [
+    "money-fx",
+    "grain",
+    "corn"
+  ],
+  "5371": [
+    "trade"
+  ],
+  "5383": [
+    "grain",
+    "wheat"
+  ],
+  "5467": [
+    "grain",
+    "wheat",
+    "corn",
+    "cotton",
+    "sorghum",
+    "barley",
+    "corn"
+  ],
+  "5499": [
+    "ship"
+  ],
+  "5518": [
+    "grain",
+    "corn"
+  ],
+  "5531": [
+    "grain",
+    "corn",
+    "wheat",
+    "oilseed",
+    "soybean"
+  ],
+  "5542": [
+    "trade",
+    "ship",
+    "crude"
+  ],
+  "5553": [
+    "crude",
+    "ship"
+  ],
+  "5606": [
+    "grain",
+    "wheat",
+    "corn",
+    "soybean",
+    "oilseed"
+  ],
+  "5610": [
+    "grain",
+    "corn",
+    "wheat",
+    "soybean",
+    "oilseed",
+    "barley",
+    "sorghum",
+    "cotton",
+    "rice"
+  ],
+  "5630": [
+    "ship",
+    "crude",
+    "fuel"
+  ],
+  "5636": [
+    "grain",
+    "wheat",
+    "corn",
+    "sorghum"
+  ],
+  "5637": [
+    "grain",
+    "corn"
+  ],
+  "5639": [
+    "grain",
+    "wheat"
+  ],
+  "5648": [
+    "grain",
+    "wheat"
+  ],
+  "5734": [
+    "ship"
+  ],
+  "5818": [
+    "ship"
+  ],
+  "5847": [
+    "corn",
+    "grain"
+  ],
+  "5852": [
+    "ship",
+    "trade",
+    "crude"
+  ],
+  "5866": [
+    "ship",
+    "crude"
+  ],
+  "5870": [
+    "ship"
+  ],
+  "5933": [
+    "grain",
+    "corn"
+  ],
+  "6006": [
+    "grain",
+    "wheat"
+  ],
+  "6079": [
+    "grain",
+    "wheat"
+  ],
+  "6081": [
+    "grain",
+    "wheat"
+  ],
+  "6114": [
+    "grain",
+    "wheat",
+    "rice"
+  ],
+  "6127": [
+    "grain",
+    "wheat"
+  ],
+  "6142": [
+    "grain",
+    "corn"
+  ],
+  "6153": [
+    "grain",
+    "wheat",
+    "rice"
+  ],
+  "6209": [
+    "grain",
+    "wheat"
+  ],
+  "6221": [
+    "grain",
+    "wheat",
+    "corn"
+  ],
+  "6236": [
+    "grain",
+    "corn"
+  ],
+  "6239": [
+    "wheat",
+    "corn"
+  ],
+  "6259": [
+    "grain",
+    "wheat",
+    "corn"
+  ],
+  "6269": [
+    "grain",
+    "oilseed",
+    "soybean",
+    "carcass",
+    "corn",
+    "cotton",
+    "rice"
+  ],
+  "6296": [
+    "grain",
+    "wheat"
+  ],
+  "6326": [
+    "grain",
+    "wheat"
+  ],
+  "6339": [
+    "grain",
+    "wheat"
+  ],
+  "6386": [
+    "grain",
+    "corn"
+  ],
+  "6404": [
+    "ship",
+    "crude"
+  ],
+  "6436": [
+    "ship"
+  ],
+  "6541": [
+    "ship"
+  ],
+  "6585": [
+    "grain",
+    "corn",
+    "veg-oil"
+  ],
+  "6588": [
+    "grain",
+    "corn",
+    "ship"
+  ],
+  "6652": [
+    "crude",
+    "ship"
+  ],
+  "6714": [
+    "ship"
+  ],
+  "6735": [
+    "grain",
+    "corn"
+  ],
+  "6890": [
+    "grain",
+    "corn",
+    "sorghum",
+    "sunseed",
+    "oilseed",
+    "soybean"
+  ],
+  "6897": [
+    "grain",
+    "corn"
+  ],
+  "6941": [
+    "ship"
+  ],
+  "7062": [
+    "grain",
+    "wheat",
+    "corn"
+  ],
+  "7103": [
+    "grain",
+    "ship"
+  ],
+  "7119": [
+    "ship"
+  ],
+  "7196": [
+    "ship"
+  ],
+  "7205": [
+    "grain",
+    "corn",
+    "wheat",
+    "barley"
+  ],
+  "7215": [
+    "grain",
+    "wheat",
+    "corn"
+  ],
+  "7336": [
+    "grain",
+    "corn"
+  ],
+  "7387": [
+    "grain",
+    "corn"
+  ],
+  "7389": [
+    "grain",
+    "corn"
+  ],
+  "7390": [
+    "grain",
+    "corn"
+  ],
+  "7395": [
+    "grain",
+    "corn"
+  ],
+  "7500": [
+    "ship"
+  ],
+  "7534": [
+    "ship"
+  ],
+  "7642": [
+    "ship"
+  ],
+  "7700": [
+    "grain",
+    "corn",
+    "oilseed",
+    "soybean"
+  ],
+  "7792": [
+    "grain",
+    "corn",
+    "ship"
+  ],
+  "7917": [
+    "grain",
+    "rice",
+    "corn",
+    "cotton"
+  ],
+  "7934": [
+    "grain",
+    "wheat",
+    "corn"
+  ],
+  "7943": [
+    "grain",
+    "corn"
+  ],
+  "7959": [
+    "acq",
+    "ship"
+  ],
+  "7961": [
+    "ship"
+  ],
+  "8004": [
+    "sugar",
+    "grain",
+    "corn"
+  ],
+  "8009": [
+    "ship",
+    "grain"
+  ],
+  "8109": [
+    "ship"
+  ],
+  "8140": [
+    "meal-feed",
+    "grain",
+    "corn",
+    "sorghum",
+    "oilseed",
+    "soybean"
+  ],
+  "8159": [
+    "veg-oil",
+    "palm-oil",
+    "rape-oil",
+    "ship"
+  ],
+  "8188": [
+    "crude",
+    "ship"
+  ],
+  "8197": [
+    "ship"
+  ],
+  "8200": [
+    "coffee",
+    "ship"
+  ],
+  "8214": [
+    "ship"
+  ],
+  "8246": [
+    "ship"
+  ],
+  "8319": [
+    "ship",
+    "grain",
+    "oilseed"
+  ],
+  "8421": [
+    "crude",
+    "ship"
+  ],
+  "8440": [
+    "crude",
+    "ship"
+  ],
+  "8516": [
+    "ship",
+    "crude"
+  ]
+}

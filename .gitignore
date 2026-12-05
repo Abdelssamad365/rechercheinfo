@@ -40,3 +40,8 @@ pnpm-debug.log*
 *.swo
 .DS_Store
 Thumbs.db
+
+# Runtime User Auth & Profiles
+backend/data/users.json
+backend/data/sessions.json
+backend/data/profiles/

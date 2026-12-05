@@ -26,6 +26,23 @@ def load_sample_dataset():
     }
 
 
+@router.get("/part2")
+def load_part2_dataset():
+    """Loads the 1,050-document Part 2 Reuters-21578 benchmark collection."""
+    try:
+        docs = state.load_part2_dataset()
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+    return {
+        "status": "success",
+        "dataset_name": state.current_dataset_name,
+        "count": len(docs),
+        "documents": [d.to_dict() for d in docs[:10]],
+        "message": f"Successfully loaded {len(docs)} Part 2 Reuters documents.",
+    }
+
+
 @router.post("/upload")
 async def upload_dataset(file: UploadFile = File(...)):
     """Ingests an uploaded `.sgm`, `.xml`, or plain-text dataset file."""
