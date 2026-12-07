@@ -1,13 +1,18 @@
 """NLP pipeline configuration and live trace preview endpoints (`/api/pipeline`)."""
 
 from typing import List, Optional
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 from pydantic import BaseModel
+from api.deps import require_admin
 from core.pipeline import AVAILABLE_STEPS, DynamicNLPPipeline
 from state import state
 
 
-router = APIRouter(prefix="/api/pipeline", tags=["Pipeline"])
+router = APIRouter(
+    prefix="/api/pipeline",
+    tags=["Pipeline"],
+    dependencies=[Depends(require_admin)],
+)
 
 
 class PipelinePreviewReq(BaseModel):

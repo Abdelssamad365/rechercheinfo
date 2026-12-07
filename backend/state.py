@@ -25,6 +25,8 @@ class AppState:
 
     def __init__(self):
         self.documents: List[Document] = []
+        self.full_documents: List[Document] = []
+        self.base_dataset_name: str = "None"
         self.docs_by_id: Dict[str, Document] = {}
         self.current_dataset_name: str = "None"
         self.active_pipeline: DynamicNLPPipeline = DynamicNLPPipeline()
@@ -40,8 +42,16 @@ class AppState:
         self.search_docs_by_id: Dict[str, Document] = {}
         self.classes_map: Dict[str, List[str]] = {}
 
-    def set_documents(self, docs: List[Document], dataset_name: str = "Uploaded Dataset") -> None:
+    def set_documents(
+        self,
+        docs: List[Document],
+        dataset_name: str = "Uploaded Dataset",
+        full_docs: Optional[List[Document]] = None,
+        base_name: Optional[str] = None,
+    ) -> None:
         """Replaces the active corpus and clears any previously generated index."""
+        self.full_documents = list(full_docs) if full_docs is not None else list(docs)
+        self.base_dataset_name = base_name or dataset_name
         self.documents = docs
         self.docs_by_id = {str(d.doc_id): d for d in docs}
         self.current_dataset_name = dataset_name
@@ -50,26 +60,54 @@ class AppState:
         self.last_execution_time_ms = 0.0
         self.total_tokens_processed = 0
 
-    def load_sample_dataset(self) -> List[Document]:
-        """Loads and parses the built-in 20-document Reuters-21578 SGML sample."""
+    def apply_document_limit(self, limit: Optional[int] = None) -> List[Document]:
+        """Slices the full loaded collection to at most `limit` documents (or restores all)."""
+        source = self.full_documents or self.documents
+        if not source:
+            raise ValueError("No documents are currently loaded.")
+        if limit is not None and limit >= 1 and limit < len(source):
+            sliced = source[:limit]
+            name = f"{self.base_dataset_name} ({len(sliced)} of {len(source)} Docs)"
+        else:
+            sliced = list(source)
+            name = self.base_dataset_name
+        self.set_documents(sliced, name, full_docs=source, base_name=self.base_dataset_name)
+        return sliced
+
+    def load_sample_dataset(self, limit: Optional[int] = None) -> List[Document]:
+        """Loads and parses the built-in 20-document Reuters-21578 SGML sample (optionally limited)."""
         if not os.path.isfile(SAMPLE_FILE_PATH):
             raise FileNotFoundError(f"Sample dataset missing at {SAMPLE_FILE_PATH}")
 
         with open(SAMPLE_FILE_PATH, "r", encoding="utf-8", errors="ignore") as f:
-            docs = parse_document_file(f.read(), "reuters_sample.sgm")
+            all_docs = parse_document_file(f.read(), "reuters_sample.sgm")
 
-        self.set_documents(docs, SAMPLE_DATASET_NAME)
+        if limit is not None and limit >= 1 and limit < len(all_docs):
+            docs = all_docs[:limit]
+            name = f"Reuters-21578 Sample ({len(docs)} of {len(all_docs)} Docs)"
+        else:
+            docs = all_docs
+            name = SAMPLE_DATASET_NAME
+
+        self.set_documents(docs, name, full_docs=all_docs, base_name=SAMPLE_DATASET_NAME)
         return docs
 
-    def load_part2_dataset(self) -> List[Document]:
-        """Loads the 1,050-document Part 2 Reuters-21578 working corpus."""
+    def load_part2_dataset(self, limit: Optional[int] = None) -> List[Document]:
+        """Loads the 1,050-document Part 2 Reuters-21578 working corpus (optionally limited)."""
         if not os.path.isfile(PART2_FILE_PATH):
             raise FileNotFoundError(f"Part 2 dataset missing at {PART2_FILE_PATH}")
 
         with open(PART2_FILE_PATH, "r", encoding="utf-8", errors="ignore") as f:
-            docs = parse_document_file(f.read(), "reuters_part2_1000.sgm")
+            all_docs = parse_document_file(f.read(), "reuters_part2_1000.sgm")
 
-        self.set_documents(docs, PART2_DATASET_NAME)
+        if limit is not None and limit >= 1 and limit < len(all_docs):
+            docs = all_docs[:limit]
+            name = f"Reuters-21578 Part 2 ({len(docs)} of {len(all_docs)} Docs)"
+        else:
+            docs = all_docs
+            name = PART2_DATASET_NAME
+
+        self.set_documents(docs, name, full_docs=all_docs, base_name=PART2_DATASET_NAME)
         return docs
 
     def set_index(

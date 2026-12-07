@@ -2,15 +2,20 @@
 
 import time
 from typing import Dict, List
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel
+from api.deps import require_admin
 from core.indexer import MultiModelIndex
 from core.memory_monitor import compute_index_metrics
 from core.pipeline import DynamicNLPPipeline
 from state import state
 
 
-router = APIRouter(prefix="/api/index", tags=["Index"])
+router = APIRouter(
+    prefix="/api/index",
+    tags=["Index"],
+    dependencies=[Depends(require_admin)],
+)
 
 
 class GenerateIndexReq(BaseModel):

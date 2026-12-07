@@ -116,75 +116,123 @@ class TestPart2APIs(unittest.TestCase):
     """End-to-end tests for Search, Auth/Profile, and Evaluation APIs."""
 
     def test_search_auth_profile_and_eval_api(self):
-        import json
         from core import users as users_mod
 
-        test_user = "unittest_user_p2"
-        with TestClient(app) as client:
-            cfg_resp = client.get("/api/search/config")
-            self.assertEqual(cfg_resp.status_code, 200)
-            self.assertIn("config", cfg_resp.json())
+        pending_user = "unittest_pending_p2"
+        validated_admin = "unittest_admin_p2"
+        users_mod.ensure_default_admin()
+        users_snapshot = users_mod._read_json(users_mod.USERS_FILE, {})
+        users_snapshot[pending_user] = {
+            "username": pending_user,
+            "password_hash": users_mod._hash_password("secret123"),
+            "role": "user",
+            "validated": False,
+            "created_at": "2026-12-07T00:00:00",
+        }
+        users_snapshot[validated_admin] = {
+            "username": validated_admin,
+            "password_hash": users_mod._hash_password("adminsecret123"),
+            "role": "admin",
+            "validated": True,
+            "created_at": "2026-12-07T00:00:00",
+        }
+        users_mod._write_json(users_mod.USERS_FILE, users_snapshot)
 
-            # Guest search on 1,050-doc Part 2 index
-            guest_q = client.post("/api/search/query", json={"query": "OPEC oil crude prices", "test_qid": "crude"})
-            self.assertEqual(guest_q.status_code, 200)
-            gq_data = guest_q.json()
-            self.assertGreater(gq_data["total_hits"], 10)
-            self.assertIsNotNone(gq_data["p_at_k"])
-            self.assertIsNone(gq_data["history_id"])
+        try:
+            with TestClient(app) as client:
+                cfg_resp = client.get("/api/search/config")
+                self.assertEqual(cfg_resp.status_code, 200)
+                self.assertIn("config", cfg_resp.json())
 
-            # Register & login
-            reg = client.post("/api/users/register", json={"username": test_user, "password": "secret123"})
-            self.assertEqual(reg.status_code, 200)
-            token = reg.json()["token"]
-            headers = {"Authorization": f"Bearer {token}"}
+                # Guest search on 1,050-doc Part 2 index
+                guest_q = client.post("/api/search/query", json={"query": "OPEC oil crude prices", "test_qid": "crude"})
+                self.assertEqual(guest_q.status_code, 200)
+                gq_data = guest_q.json()
+                self.assertGreater(gq_data["total_hits"], 10)
+                self.assertIsNotNone(gq_data["p_at_k"])
+                self.assertIsNone(gq_data["history_id"])
+                self.assertEqual(gq_data["role"], "guest")
 
-            # Authenticated search -> relevance mark -> save -> download -> profile
-            auth_q = client.post(
-                "/api/search/query",
-                json={"query": "acquisition merger takeover"},
-                headers=headers,
-            )
-            self.assertEqual(auth_q.status_code, 200)
-            hid = auth_q.json()["history_id"]
-            self.assertIsNotNone(hid)
-            first_doc = auth_q.json()["results"][0]["newid"]
+                # Guest cannot access protected profile or admin endpoints
+                self.assertEqual(client.get("/api/users/me").status_code, 401)
+                self.assertEqual(client.get("/api/eval/summary").status_code, 401)
 
-            rel = client.post(
-                f"/api/users/history/{hid}/relevance",
-                json={"newid": first_doc, "relevant": True},
-                headers=headers,
-            )
-            self.assertEqual(rel.status_code, 200)
-            self.assertIn(first_doc, rel.json()["profile"]["relevant_docs"])
+                # Public registration is disabled
+                reg = client.post("/api/users/register", json={"username": "anyone", "password": "secret123"})
+                self.assertEqual(reg.status_code, 403)
 
-            save_r = client.post(f"/api/users/history/{hid}/save", headers=headers)
-            self.assertEqual(save_r.status_code, 200)
-            self.assertTrue(save_r.json()["entry"]["saved"])
+                # Unvalidated non-admin user in DB cannot log in (must enter as Guest)
+                pending_login = client.post(
+                    "/api/users/login",
+                    json={"username": pending_user, "password": "secret123"},
+                )
+                self.assertEqual(pending_login.status_code, 403)
 
-            dl_r = client.get(f"/api/users/history/{hid}/download?fmt=csv", headers=headers)
-            self.assertEqual(dl_r.status_code, 200)
-            self.assertIn("newid", dl_r.text)
+                # Validated admin in DB can log in with salted PBKDF2 hash verification
+                login = client.post(
+                    "/api/users/login",
+                    json={"username": validated_admin, "password": "adminsecret123"},
+                )
+                self.assertEqual(login.status_code, 200)
+                self.assertEqual(login.json()["role"], "admin")
+                self.assertTrue(login.json()["validated"])
+                token = login.json()["token"]
+                headers = {"Authorization": f"Bearer {token}"}
 
-            me_r = client.get("/api/users/me", headers=headers)
-            self.assertEqual(me_r.status_code, 200)
-            self.assertEqual(me_r.json()["user"], test_user)
-            self.assertGreater(len(me_r.json()["profile"]["term_weights"]), 0)
+                # Authenticated search -> relevance mark -> save -> download -> profile
+                auth_q = client.post(
+                    "/api/search/query",
+                    json={"query": "acquisition merger takeover"},
+                    headers=headers,
+                )
+                self.assertEqual(auth_q.status_code, 200)
+                self.assertEqual(auth_q.json()["role"], "admin")
+                hid = auth_q.json()["history_id"]
+                self.assertIsNotNone(hid)
+                first_doc = auth_q.json()["results"][0]["newid"]
 
-            ev_r = client.get("/api/eval/summary")
-            self.assertEqual(ev_r.status_code, 200)
-            self.assertTrue(ev_r.json()["has_summary"])
+                rel = client.post(
+                    f"/api/users/history/{hid}/relevance",
+                    json={"newid": first_doc, "relevant": True},
+                    headers=headers,
+                )
+                self.assertEqual(rel.status_code, 200)
+                self.assertIn(first_doc, rel.json()["profile"]["relevant_docs"])
 
-            client.post("/api/users/logout", headers=headers)
+                save_r = client.post(f"/api/users/history/{hid}/save", headers=headers)
+                self.assertEqual(save_r.status_code, 200)
+                self.assertTrue(save_r.json()["entry"]["saved"])
 
-        # Clean up test user artifacts
-        u_data = users_mod._read_json(users_mod.USERS_FILE, {})
-        if test_user in u_data:
-            del u_data[test_user]
-            users_mod._write_json(users_mod.USERS_FILE, u_data)
-        p_path = users_mod._profile_path(test_user)
-        if os.path.isfile(p_path):
-            os.remove(p_path)
+                dl_r = client.get(f"/api/users/history/{hid}/download?fmt=csv", headers=headers)
+                self.assertEqual(dl_r.status_code, 200)
+                self.assertIn("newid", dl_r.text)
+
+                me_r = client.get("/api/users/me", headers=headers)
+                self.assertEqual(me_r.status_code, 200)
+                self.assertEqual(me_r.json()["user"], validated_admin)
+                self.assertEqual(me_r.json()["role"], "admin")
+                self.assertGreater(len(me_r.json()["profile"]["term_weights"]), 0)
+
+                ev_r = client.get("/api/eval/summary", headers=headers)
+                self.assertEqual(ev_r.status_code, 200)
+                self.assertTrue(ev_r.json()["has_summary"])
+
+                # Logout revokes token
+                client.post("/api/users/logout", headers=headers)
+                self.assertEqual(client.get("/api/users/me", headers=headers).status_code, 401)
+        finally:
+            # Clean up test user artifacts
+            u_data = users_mod._read_json(users_mod.USERS_FILE, {})
+            changed = False
+            for uname in (pending_user, validated_admin):
+                if uname in u_data:
+                    del u_data[uname]
+                    changed = True
+                p_path = users_mod._profile_path(uname)
+                if os.path.isfile(p_path):
+                    os.remove(p_path)
+            if changed:
+                users_mod._write_json(users_mod.USERS_FILE, u_data)
 
 
 if __name__ == "__main__":

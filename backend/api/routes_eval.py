@@ -3,14 +3,19 @@
 import csv
 import io
 import json
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import Response
 
+from api.deps import require_admin
 from core.evaluator import load_eval_summary, run_full_evaluation
 from state import state
 
 
-router = APIRouter(prefix="/api/eval", tags=["Evaluation"])
+router = APIRouter(
+    prefix="/api/eval",
+    tags=["Evaluation"],
+    dependencies=[Depends(require_admin)],
+)
 
 
 @router.get("/summary")

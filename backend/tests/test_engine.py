@@ -154,14 +154,32 @@ class TestAPIEndpoints(unittest.TestCase):
     """Verifies FastAPI REST routes end-to-end."""
 
     def test_full_api_workflow(self):
+        from core.users import DEFAULT_ADMIN_PASSWORD, DEFAULT_ADMIN_USERNAME
+
         with TestClient(app) as client:
             health = client.get("/api/health")
             self.assertEqual(health.status_code, 200)
             self.assertEqual(health.json()["num_documents"], 20)
 
+            # Unauthenticated admin route is rejected
+            unauth_preview = client.post(
+                "/api/pipeline/preview",
+                json={"text": "<TITLE>Cocoa &amp; Banks</TITLE>", "step_order": ["tag_cleaning", "normalisation"]},
+            )
+            self.assertEqual(unauth_preview.status_code, 401)
+
+            # Sign in as DB-validated admin
+            login_resp = client.post(
+                "/api/users/login",
+                json={"username": DEFAULT_ADMIN_USERNAME, "password": DEFAULT_ADMIN_PASSWORD},
+            )
+            self.assertEqual(login_resp.status_code, 200)
+            headers = {"Authorization": f"Bearer {login_resp.json()['token']}"}
+
             preview = client.post(
                 "/api/pipeline/preview",
                 json={"text": "<TITLE>Cocoa &amp; Banks</TITLE>", "step_order": ["tag_cleaning", "normalisation"]},
+                headers=headers,
             )
             self.assertEqual(preview.status_code, 200)
             self.assertEqual(preview.json()["final_tokens"], ["cocoa", "banks"])
@@ -169,17 +187,44 @@ class TestAPIEndpoints(unittest.TestCase):
             gen = client.post(
                 "/api/index/generate",
                 json={"step_order": ["tag_cleaning", "normalisation", "stopwords_removal", "stemming"]},
+                headers=headers,
             )
             self.assertEqual(gen.status_code, 200)
             self.assertGreater(gen.json()["vocabulary_size"], 100)
 
-            matrix = client.get("/api/index/matrix?model=tfidf&matrix_type=doc_term&page=1&page_size=5")
+            matrix = client.get(
+                "/api/index/matrix?model=tfidf&matrix_type=doc_term&page=1&page_size=5",
+                headers=headers,
+            )
             self.assertEqual(matrix.status_code, 200)
             self.assertEqual(len(matrix.json()["rows"]), 5)
 
-            postings = client.get("/api/index/postings?model=tfidf&query=cocoa")
+            postings = client.get(
+                "/api/index/postings?model=tfidf&query=cocoa",
+                headers=headers,
+            )
             self.assertEqual(postings.status_code, 200)
             self.assertGreaterEqual(postings.json()["total_terms"], 1)
+
+            # Dataset limit & subset endpoints
+            lim_sample = client.get("/api/dataset/sample?limit=5", headers=headers)
+            self.assertEqual(lim_sample.status_code, 200)
+            self.assertEqual(lim_sample.json()["count"], 5)
+            self.assertEqual(lim_sample.json()["total_available"], 20)
+
+            restore_all = client.post("/api/dataset/subset", json={"limit": None}, headers=headers)
+            self.assertEqual(restore_all.status_code, 200)
+            self.assertEqual(restore_all.json()["count"], 20)
+
+            lim_part2 = client.get("/api/dataset/part2?limit=50", headers=headers)
+            self.assertEqual(lim_part2.status_code, 200)
+            self.assertEqual(lim_part2.json()["count"], 50)
+            self.assertGreater(lim_part2.json()["total_available"], 50)
+
+            # Restore default 20-doc sample at end
+            client.get("/api/dataset/sample", headers=headers)
+
+            client.post("/api/users/logout", headers=headers)
 
 
 if __name__ == "__main__":

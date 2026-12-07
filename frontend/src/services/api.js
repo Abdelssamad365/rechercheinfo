@@ -4,15 +4,26 @@
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
 
+function getStoredToken() {
+  try {
+    return localStorage.getItem('reuters_auth_token') || '';
+  } catch {
+    return '';
+  }
+}
+
 export async function apiRequest(endpoint, options = {}) {
   const url = `${BASE_URL}${endpoint}`;
+  const storedToken = getStoredToken();
+  const baseHeaders = {
+    Accept: 'application/json',
+    ...(storedToken ? { Authorization: `Bearer ${storedToken}` } : {}),
+    ...(options.headers || {})
+  };
   try {
     const res = await fetch(url, {
       ...options,
-      headers: {
-        'Accept': 'application/json',
-        ...(options.headers || {})
-      }
+      headers: baseHeaders
     });
 
     if (!res.ok) {
@@ -32,16 +43,25 @@ export const api = {
   checkHealth: () => apiRequest('/health'),
 
   // Dataset
-  loadSample: () => apiRequest('/dataset/sample'),
-  loadPart2Corpus: () => apiRequest('/dataset/part2'),
-  uploadFile: (file) => {
+  loadSample: (limit = null) =>
+    apiRequest(limit ? `/dataset/sample?limit=${encodeURIComponent(limit)}` : '/dataset/sample'),
+  loadPart2Corpus: (limit = null) =>
+    apiRequest(limit ? `/dataset/part2?limit=${encodeURIComponent(limit)}` : '/dataset/part2'),
+  uploadFile: (file, limit = null) => {
     const formData = new FormData();
     formData.append('file', file);
-    return apiRequest('/dataset/upload', {
+    const endpoint = limit ? `/dataset/upload?limit=${encodeURIComponent(limit)}` : '/dataset/upload';
+    return apiRequest(endpoint, {
       method: 'POST',
       body: formData
     });
   },
+  subsetDataset: (limit = null) =>
+    apiRequest('/dataset/subset', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ limit })
+    }),
   getDocuments: (page = 1, pageSize = 10) =>
     apiRequest(`/dataset/documents?page=${page}&page_size=${pageSize}`),
   getDocumentDetail: (docId) => apiRequest(`/dataset/documents/${docId}`),
@@ -112,7 +132,10 @@ export const api = {
   downloadSavedIndex: async (filename, fmt = 'json') => {
     const params = new URLSearchParams({ fmt });
     const url = `${BASE_URL}/export/download/${encodeURIComponent(filename)}?${params.toString()}`;
-    const res = await fetch(url);
+    const storedToken = getStoredToken();
+    const res = await fetch(url, {
+      headers: storedToken ? { Authorization: `Bearer ${storedToken}` } : {}
+    });
     if (!res.ok) {
       const errData = await res.json().catch(() => ({ detail: res.statusText }));
       throw new Error(errData.detail || `Download failed (${res.status})`);
@@ -151,13 +174,7 @@ export const api = {
       body: JSON.stringify({ query, test_qid: testQid })
     }),
 
-  // Part 2: User Auth, History & Profile
-  registerUser: (username, password) =>
-    apiRequest('/users/register', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ username, password })
-    }),
+  // Part 2: Admin Auth, History & Profile (no self-registration)
   loginUser: (username, password) =>
     apiRequest('/users/login', {
       method: 'POST',
@@ -220,7 +237,10 @@ export const api = {
   exportEvalFile: async (fmt = 'csv') => {
     const cleanFmt = fmt === 'json' ? 'json' : 'csv';
     const url = `${BASE_URL}/eval/export/${cleanFmt}`;
-    const res = await fetch(url);
+    const storedToken = getStoredToken();
+    const res = await fetch(url, {
+      headers: storedToken ? { Authorization: `Bearer ${storedToken}` } : {}
+    });
     if (!res.ok) throw new Error(`Export failed (${res.status})`);
     const blob = await res.blob();
     const outName = `evaluation_summary.${cleanFmt}`;

@@ -17,6 +17,15 @@ import { api } from '../services/api';
 
 const SAMPLE_TOPICS = ['cocoa', 'grain', 'crude', 'acq', 'money-fx', 'trade'];
 const SUPPORTED_EXTS = ['.sgm', '.xml', '.txt', '.json', '.csv'];
+const COUNT_PRESETS = [
+  { label: 'All', value: '' },
+  { label: '10', value: '10' },
+  { label: '20', value: '20' },
+  { label: '50', value: '50' },
+  { label: '100', value: '100' },
+  { label: '250', value: '250' },
+  { label: '500', value: '500' }
+];
 
 export default function DatasetSection({
   datasetName,
@@ -29,6 +38,9 @@ export default function DatasetSection({
   const [selectedDoc, setSelectedDoc] = useState(null);
   const [previewDocs, setPreviewDocs] = useState([]);
   const [totalDocs, setTotalDocs] = useState(0);
+  const [totalAvailable, setTotalAvailable] = useState(0);
+  const [docLimitInput, setDocLimitInput] = useState(''); // '' = all documents
+  const [builtinSource, setBuiltinSource] = useState('sample'); // 'sample' | 'part2'
   const [docPage, setDocPage] = useState(1);
   const [docSearch, setDocSearch] = useState('');
   const [showDocModal, setShowDocModal] = useState(false);
@@ -39,14 +51,22 @@ export default function DatasetSection({
 
   const pageSize = 15;
 
+  const parsedLimit = (() => {
+    const trimmed = String(docLimitInput).trim();
+    if (!trimmed) return null;
+    const n = parseInt(trimmed, 10);
+    return Number.isFinite(n) && n >= 1 ? n : null;
+  })();
+
   const ingestFile = async (file) => {
     if (!file) return;
     setLoading(true);
     setUploadError('');
     try {
-      const res = await api.uploadFile(file);
+      const res = await api.uploadFile(file, parsedLimit);
       onDatasetLoaded(res.dataset_name, res.count);
       setPreviewDocs(res.documents || []);
+      setTotalAvailable(res.total_available || res.count);
     } catch (err) {
       setUploadError(err.message || 'Error uploading dataset.');
     } finally {
@@ -81,15 +101,34 @@ export default function DatasetSection({
     ingestFile(file);
   };
 
-  const handleLoadSample = async () => {
+  const handleLoadBuiltin = async () => {
     setLoading(true);
     setUploadError('');
     try {
-      const res = await api.loadSample();
+      const res =
+        builtinSource === 'part2'
+          ? await api.loadPart2Corpus(parsedLimit)
+          : await api.loadSample(parsedLimit);
       onDatasetLoaded(res.dataset_name, res.count);
       setPreviewDocs(res.documents || []);
+      setTotalAvailable(res.total_available || res.count);
     } catch (err) {
-      setUploadError(err.message || 'Error loading sample Reuters data.');
+      setUploadError(err.message || 'Error loading Reuters corpus.');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleApplySubsetToActive = async () => {
+    setLoading(true);
+    setUploadError('');
+    try {
+      const res = await api.subsetDataset(parsedLimit);
+      onDatasetLoaded(res.dataset_name, res.count);
+      setPreviewDocs(res.documents || []);
+      setTotalAvailable(res.total_available || res.count);
+    } catch (err) {
+      setUploadError(err.message || 'Error updating active corpus size.');
     } finally {
       setLoading(false);
     }
@@ -102,6 +141,7 @@ export default function DatasetSection({
       const items = res.items || [];
       setPreviewDocs(items);
       setTotalDocs(res.total || items.length);
+      if (res.total_available) setTotalAvailable(res.total_available);
       setDocPage(res.page || pageToLoad);
       if (items.length > 0) {
         setSelectedDoc((prev) => items.find((d) => d.doc_id === prev?.doc_id) || items[0]);
@@ -185,6 +225,62 @@ export default function DatasetSection({
         </div>
       )}
 
+      {/* Document Count / Subset Selector Bar */}
+      <div className="mb-5 p-3.5 rounded-xl bg-zinc-50 border border-zinc-200/80 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div>
+          <div className="text-xs font-bold text-zinc-900">Corpus Document Limit</div>
+          <p className="text-[11px] text-zinc-500">
+            Select a specific number of documents to ingest (or apply to the active corpus).
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="inline-flex flex-wrap bg-white p-0.5 rounded-lg border border-zinc-200">
+            {COUNT_PRESETS.map((preset) => {
+              const active = docLimitInput === preset.value;
+              return (
+                <button
+                  key={preset.label}
+                  type="button"
+                  disabled={loading}
+                  onClick={() => setDocLimitInput(preset.value)}
+                  className={`px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold transition-all cursor-pointer ${
+                    active
+                      ? 'bg-zinc-900 text-white shadow-2xs'
+                      : 'text-zinc-600 hover:text-zinc-950'
+                  }`}
+                >
+                  {preset.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <input
+              type="number"
+              min={1}
+              step={1}
+              value={docLimitInput}
+              onChange={(e) => setDocLimitInput(e.target.value)}
+              placeholder="Custom N"
+              aria-label="Custom document count limit"
+              className="w-24 bg-white border border-zinc-200 rounded-lg px-2.5 py-1 text-xs font-mono text-zinc-900 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-900"
+            />
+            {docCount > 0 && (
+              <button
+                type="button"
+                disabled={loading}
+                onClick={handleApplySubsetToActive}
+                className="px-3 py-1 rounded-lg bg-white hover:bg-zinc-100 border border-zinc-300 text-[11px] font-semibold text-zinc-800 cursor-pointer disabled:opacity-50"
+              >
+                {parsedLimit ? `Keep First ${parsedLimit}` : 'Restore All'}
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+
       {/* Ingestion Grid: Drag & Drop + Sample Corpus */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {/* Interactive Drag-and-Drop File Zone */}
@@ -235,19 +331,48 @@ export default function DatasetSection({
           </div>
         </label>
 
-        {/* Curated Reuters-21578 Sample Card */}
+        {/* Curated Reuters-21578 Benchmark Card */}
         <div className="studio-well p-5 sm:p-6 flex flex-col justify-between">
           <div>
-            <div className="flex items-center justify-between gap-2 mb-2">
+            <div className="flex items-center justify-between gap-2 mb-2.5">
               <div className="flex items-center gap-2">
                 <FileCode2 className="w-4 h-4 text-zinc-600" />
                 <span className="text-sm font-bold text-zinc-950">
-                  Built-in Reuters-21578 Benchmark
+                  Built-in Reuters-21578 Corpus
                 </span>
               </div>
               <span className="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-white text-zinc-700 border border-zinc-200">
-                20 SGML Docs
+                {parsedLimit
+                  ? `Load ${parsedLimit} docs`
+                  : builtinSource === 'part2'
+                  ? '1,050 SGML Docs'
+                  : '20 SGML Docs'}
               </span>
+            </div>
+
+            <div className="inline-flex bg-zinc-200/70 p-0.5 rounded-lg border border-zinc-200 w-full mb-3">
+              <button
+                type="button"
+                onClick={() => setBuiltinSource('sample')}
+                className={`flex-1 py-1.5 px-2.5 rounded-md text-[11px] font-semibold cursor-pointer transition-all ${
+                  builtinSource === 'sample'
+                    ? 'bg-white text-zinc-950 shadow-2xs'
+                    : 'text-zinc-600 hover:text-zinc-900'
+                }`}
+              >
+                Quick Sample (20 Docs)
+              </button>
+              <button
+                type="button"
+                onClick={() => setBuiltinSource('part2')}
+                className={`flex-1 py-1.5 px-2.5 rounded-md text-[11px] font-semibold cursor-pointer transition-all ${
+                  builtinSource === 'part2'
+                    ? 'bg-white text-zinc-950 shadow-2xs'
+                    : 'text-zinc-600 hover:text-zinc-900'
+                }`}
+              >
+                Part 2 Benchmark (1,050 Docs)
+              </button>
             </div>
 
             <p className="text-xs text-zinc-600 leading-relaxed">
@@ -269,12 +394,16 @@ export default function DatasetSection({
           </div>
 
           <button
-            onClick={handleLoadSample}
+            onClick={handleLoadBuiltin}
             disabled={loading}
             className="mt-5 inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-lg bg-white hover:bg-zinc-100 text-zinc-900 border border-zinc-300 text-xs font-semibold transition-all shadow-2xs cursor-pointer disabled:opacity-50"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
-            {loading ? 'Ingesting Corpus...' : 'Reload Built-in Reuters Sample'}
+            {loading
+              ? 'Ingesting Corpus...'
+              : parsedLimit
+              ? `Load ${parsedLimit} Docs from ${builtinSource === 'part2' ? 'Part 2 (1,050)' : 'Quick Sample (20)'}`
+              : `Load Full ${builtinSource === 'part2' ? 'Part 2 Benchmark (1,050 Docs)' : 'Reuters Sample (20 Docs)'}`}
           </button>
         </div>
       </div>
@@ -293,6 +422,11 @@ export default function DatasetSection({
           <span className="text-zinc-600">
             Parsed Documents:{' '}
             <strong className="text-zinc-950 font-mono tabular-nums">{docCount}</strong>
+            {totalAvailable > docCount && (
+              <span className="text-zinc-400 font-mono text-[11px] ml-1">
+                (of {totalAvailable} available)
+              </span>
+            )}
           </span>
           {docCount > 0 && (
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-700 font-semibold text-[11px]">

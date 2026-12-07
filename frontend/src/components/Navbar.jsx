@@ -14,7 +14,7 @@ import {
   LineChart,
   LogIn,
   LogOut,
-  User
+  ShieldCheck
 } from 'lucide-react';
 
 const WORKFLOW_STAGES = [
@@ -41,6 +41,7 @@ export default function Navbar({
   activeStage,
   onSelectStage,
   authUser,
+  isAdmin = false,
   onOpenLogin,
   onLogout
 }) {
@@ -115,38 +116,40 @@ export default function Navbar({
             </span>
           </div>
 
-          {/* Admin Studio vs Search Portal Mode Switcher */}
-          <div
-            role="group"
-            aria-label="Application mode"
-            className="inline-flex bg-zinc-900 p-0.5 rounded-lg border border-zinc-800"
-          >
-            <button
-              onClick={() => setAppMode('admin')}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${
-                appMode === 'admin'
-                  ? 'bg-white text-zinc-900 shadow-2xs'
-                  : 'text-zinc-300 hover:text-white'
-              }`}
+          {/* Admin Studio vs Search Portal Mode Switcher (Admin Only) */}
+          {isAdmin && (
+            <div
+              role="group"
+              aria-label="Application mode"
+              className="inline-flex bg-zinc-900 p-0.5 rounded-lg border border-zinc-800"
             >
-              <Settings className="w-3.5 h-3.5" />
-              <span>Admin Studio</span>
-            </button>
-            <button
-              onClick={() => setAppMode('search')}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${
-                appMode === 'search'
-                  ? 'bg-white text-zinc-900 shadow-2xs'
-                  : 'text-zinc-300 hover:text-white'
-              }`}
-            >
-              <Search className="w-3.5 h-3.5" />
-              <span>Search Portal</span>
-            </button>
-          </div>
+              <button
+                onClick={() => setAppMode('admin')}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${
+                  appMode === 'admin'
+                    ? 'bg-white text-zinc-900 shadow-2xs'
+                    : 'text-zinc-300 hover:text-white'
+                }`}
+              >
+                <Settings className="w-3.5 h-3.5" />
+                <span>Admin Studio</span>
+              </button>
+              <button
+                onClick={() => setAppMode('search')}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold transition-all cursor-pointer ${
+                  appMode === 'search'
+                    ? 'bg-white text-zinc-900 shadow-2xs'
+                    : 'text-zinc-300 hover:text-white'
+                }`}
+              >
+                <Search className="w-3.5 h-3.5" />
+                <span>Search Portal</span>
+              </button>
+            </div>
+          )}
 
           {/* Workspace View Mode Switcher */}
-          {appMode === 'admin' && (
+          {isAdmin && appMode === 'admin' && (
             <div
               role="group"
               aria-label="Workspace layout mode"
@@ -179,17 +182,17 @@ export default function Navbar({
             </div>
           )}
 
-          {/* Top-Right Auth Control (Login when Guest / User + Logout when Signed In) */}
-          {authUser ? (
+          {/* Top-Right Auth Control (Admin Login when Guest / Admin + Logout when Signed In) */}
+          {isAdmin && authUser ? (
             <div className="flex items-center gap-1.5 pl-1 border-l border-zinc-200">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] font-semibold text-emerald-800">
-                <User className="w-3.5 h-3.5" />
-                {authUser}
+                <ShieldCheck className="w-3.5 h-3.5" />
+                Admin: {authUser}
               </span>
               <button
                 type="button"
                 onClick={onLogout}
-                title="Sign out"
+                title="Sign out to Guest mode"
                 className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-[11px] font-semibold text-zinc-700 cursor-pointer"
               >
                 <LogOut className="w-3.5 h-3.5" />
@@ -197,20 +200,25 @@ export default function Navbar({
               </button>
             </div>
           ) : (
-            <button
-              type="button"
-              onClick={onOpenLogin}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold shadow-2xs cursor-pointer transition-colors"
-            >
-              <LogIn className="w-3.5 h-3.5" />
-              <span>Login</span>
-            </button>
+            <div className="flex items-center gap-1.5 pl-1 border-l border-zinc-200">
+              <span className="px-2.5 py-1.5 rounded-lg bg-zinc-100 border border-zinc-200 text-[11px] font-semibold text-zinc-600">
+                Guest
+              </span>
+              <button
+                type="button"
+                onClick={onOpenLogin}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white text-[11px] font-semibold shadow-2xs cursor-pointer transition-colors"
+              >
+                <LogIn className="w-3.5 h-3.5" />
+                <span>Admin Login</span>
+              </button>
+            </div>
           )}
         </div>
       </div>
 
       {/* Interactive 7-Stage Workflow Stepper Rail */}
-      {appMode === 'admin' && (
+      {isAdmin && appMode === 'admin' && (
       <div className="border-t border-zinc-100 bg-zinc-50/75">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <nav

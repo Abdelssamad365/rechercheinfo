@@ -247,7 +247,7 @@ export default function SearchPortal({
           {username ? (
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800">
               <User className="w-3.5 h-3.5" />
-              Signed in as {username}
+              Admin: {username}
             </span>
           ) : (
             <div className="flex items-center gap-2">
@@ -258,7 +258,7 @@ export default function SearchPortal({
                 className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-zinc-200 hover:bg-zinc-50 text-xs font-semibold text-zinc-800 cursor-pointer"
               >
                 <LogIn className="w-3.5 h-3.5" />
-                Sign In
+                Admin Login
               </button>
             </div>
           )}

@@ -1,9 +1,11 @@
-"""User Authentication, Search History, and Profile Persistence (Phase 2).
+"""Admin-Only User Authentication, Search History, and Profile Persistence.
 
 Implements:
   - Salted PBKDF2-HMAC-SHA256 password hashing (zero plaintext passwords)
+  - Database (`users.json`) role & validation enforcement (`role == "admin"` and `validated is True`)
+  - Disabled public self-registration (non-validated / unauthenticated visitors enter as Guest)
   - Token-based session management (persisted to JSON)
-  - Per-user search history, relevance feedback, saved searches, downloads,
+  - Per-admin search history, relevance feedback, saved searches, downloads,
     and computed user profile (`term_weights`, `relevant_docs`, `class_interest`)
 """
 
@@ -16,13 +18,16 @@ import os
 import secrets
 import time
 import uuid
-from typing import Any, Dict, List, Optional, Set, Tuple
+from typing import Any, Dict, List, Optional, Set
 
 BACKEND_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(BACKEND_DIR, "data")
 USERS_FILE = os.path.join(DATA_DIR, "users.json")
 SESSIONS_FILE = os.path.join(DATA_DIR, "sessions.json")
 PROFILES_DIR = os.path.join(DATA_DIR, "profiles")
+
+DEFAULT_ADMIN_USERNAME = os.environ.get("REUTERS_ADMIN_USERNAME", "admin")
+DEFAULT_ADMIN_PASSWORD = os.environ.get("REUTERS_ADMIN_PASSWORD", "admin123")
 
 
 def _sanitize_username(username: str) -> str:
@@ -61,47 +66,75 @@ def _write_json(path: str, payload: Any) -> None:
         json.dump(payload, f, indent=2)
 
 
-def register_user(username: str, password: str) -> Dict[str, Any]:
-    """Creates a new user account with salted PBKDF2 password hash and session token."""
-    clean_user = _sanitize_username(username)
-    if len(clean_user) < 3:
-        raise ValueError("Username must contain at least 3 alphanumeric characters.")
-    if not password or len(password) < 4:
-        raise ValueError("Password must be at least 4 characters long.")
+def is_validated_admin(record: Optional[Dict[str, Any]]) -> bool:
+    """Returns True only if the DB record has `role == 'admin'` and `validated is True`."""
+    return (
+        isinstance(record, dict)
+        and record.get("role") == "admin"
+        and record.get("validated") is True
+    )
 
+
+def ensure_default_admin() -> Dict[str, Any]:
+    """Seeds a default validated admin in `users.json` if no validated admin exists yet."""
     users = _read_json(USERS_FILE, {})
-    if clean_user in users:
-        raise ValueError(f"Username '{clean_user}' already exists.")
+    if not isinstance(users, dict):
+        users = {}
 
-    users[clean_user] = {
-        "username": clean_user,
-        "password_hash": _hash_password(password),
+    if any(is_validated_admin(rec) for rec in users.values()):
+        return users
+
+    clean_admin = _sanitize_username(DEFAULT_ADMIN_USERNAME) or "admin"
+    users[clean_admin] = {
+        "username": clean_admin,
+        "password_hash": _hash_password(DEFAULT_ADMIN_PASSWORD),
+        "role": "admin",
+        "validated": True,
         "created_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
     }
     _write_json(USERS_FILE, users)
-    load_user_profile_doc(clean_user)
+    load_user_profile_doc(clean_admin)
+    return users
 
-    token = _create_session(clean_user)
-    return {"username": clean_user, "token": token}
+
+def register_user(username: str, password: str) -> Dict[str, Any]:
+    """Public self-registration is disabled; only DB-validated admins may authenticate."""
+    raise PermissionError(
+        "Account creation is disabled. Only database-validated admin accounts can sign in; "
+        "all other users enter as Guest."
+    )
 
 
 def login_user(username: str, password: str) -> Dict[str, Any]:
-    """Authenticates an existing user and returns a fresh session token."""
+    """Authenticates an existing DB-validated admin user and returns a fresh session token."""
+    users = ensure_default_admin()
     clean_user = _sanitize_username(username)
-    users = _read_json(USERS_FILE, {})
     record = users.get(clean_user)
     if not record or not _verify_password(password or "", record.get("password_hash", "")):
         raise ValueError("Invalid username or password.")
 
-    token = _create_session(clean_user)
-    return {"username": clean_user, "token": token}
+    if not is_validated_admin(record):
+        raise PermissionError(
+            "Access denied: this account is not validated as admin in the database. "
+            "Please continue in Guest mode."
+        )
+
+    load_user_profile_doc(clean_user)
+    token = _create_session(clean_user, role="admin")
+    return {
+        "username": clean_user,
+        "role": "admin",
+        "validated": True,
+        "token": token,
+    }
 
 
-def _create_session(username: str) -> str:
+def _create_session(username: str, role: str = "admin") -> str:
     sessions = _read_json(SESSIONS_FILE, {})
     token = secrets.token_urlsafe(24)
     sessions[token] = {
         "username": username,
+        "role": role,
         "created_at": time.strftime("%Y-%m-%dT%H:%M:%S"),
     }
     _write_json(SESSIONS_FILE, sessions)
@@ -120,15 +153,35 @@ def logout_token(token: Optional[str]) -> bool:
     return False
 
 
-def get_username_from_token(token: Optional[str]) -> Optional[str]:
-    """Resolves a Bearer token to its authenticated username, or None."""
+def get_authenticated_admin(token: Optional[str]) -> Optional[Dict[str, Any]]:
+    """Resolves a Bearer token to an active, DB-validated admin dict, or None."""
     if not token:
         return None
     sessions = _read_json(SESSIONS_FILE, {})
     entry = sessions.get(token)
-    if isinstance(entry, dict):
-        return entry.get("username")
-    return None
+    if not isinstance(entry, dict):
+        return None
+
+    username = entry.get("username")
+    if not username:
+        return None
+
+    users = _read_json(USERS_FILE, {})
+    record = users.get(username) if isinstance(users, dict) else None
+    if not is_validated_admin(record):
+        return None
+
+    return {
+        "username": username,
+        "role": "admin",
+        "validated": True,
+    }
+
+
+def get_username_from_token(token: Optional[str]) -> Optional[str]:
+    """Resolves a Bearer token to its authenticated admin username, or None (Guest)."""
+    admin = get_authenticated_admin(token)
+    return admin["username"] if admin else None
 
 
 def _profile_path(username: str) -> str:

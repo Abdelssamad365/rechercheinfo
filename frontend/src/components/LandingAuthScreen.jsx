@@ -1,15 +1,13 @@
 import React, { useState } from 'react';
-import { LogIn, UserPlus, Search, Settings, ShieldCheck, ArrowLeft, Sparkles } from 'lucide-react';
+import { LogIn, Search, ShieldCheck, ArrowLeft, Sparkles, Lock } from 'lucide-react';
 import { api } from '../services/api';
 
 export default function LandingAuthScreen({
   onAuthSuccess,
   onContinueGuest,
-  onOpenAdmin,
   canCancel = false,
   onCancel
 }) {
-  const [tab, setTab] = useState('login'); // 'login' | 'register'
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -20,9 +18,8 @@ export default function LandingAuthScreen({
     setErrorMsg('');
     setLoading(true);
     try {
-      const fn = tab === 'register' ? api.registerUser : api.loginUser;
-      const res = await fn(username, password);
-      onAuthSuccess?.(res.token, res.username);
+      const res = await api.loginUser(username, password);
+      onAuthSuccess?.(res.token, res.username, res.role || 'admin');
     } catch (err) {
       setErrorMsg(err.message || 'Authentication failed.');
     } finally {
@@ -44,7 +41,7 @@ export default function LandingAuthScreen({
               ReutersIR Studio
             </h1>
             <p className="text-sm text-zinc-500 mt-1">
-              Sign in to access saved searches, relevance feedback &amp; your user profile, or continue as a Guest.
+              Authentication is restricted to database-validated administrators. All other visitors enter in Guest mode.
             </p>
           </div>
 
@@ -62,41 +59,29 @@ export default function LandingAuthScreen({
 
         {/* Main 2-Column Card */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
-          {/* Left: Login / Register Form */}
+          {/* Left: Admin Sign In Form (No Self-Registration) */}
           <div className="md:col-span-7 bg-white rounded-2xl border border-zinc-200/90 shadow-2xs p-6">
-            <div className="inline-flex bg-zinc-100 p-1 rounded-xl border border-zinc-200 w-full mb-5">
-              <button
-                type="button"
-                onClick={() => {
-                  setTab('login');
-                  setErrorMsg('');
-                }}
-                className={`flex-1 inline-flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                  tab === 'login' ? 'bg-white text-zinc-950 shadow-2xs' : 'text-zinc-500 hover:text-zinc-900'
-                }`}
-              >
-                <LogIn className="w-3.5 h-3.5" />
-                Sign In
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setTab('register');
-                  setErrorMsg('');
-                }}
-                className={`flex-1 inline-flex items-center justify-center gap-1.5 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                  tab === 'register' ? 'bg-white text-zinc-950 shadow-2xs' : 'text-zinc-500 hover:text-zinc-900'
-                }`}
-              >
-                <UserPlus className="w-3.5 h-3.5" />
-                Create Account
-              </button>
+            <div className="flex items-center justify-between pb-4 mb-5 border-b border-zinc-100">
+              <div className="flex items-center gap-2.5">
+                <div className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-zinc-900 text-white">
+                  <Lock className="w-4 h-4" />
+                </div>
+                <div>
+                  <h2 className="text-sm font-bold text-zinc-950">Administrator Sign In</h2>
+                  <p className="text-[11px] text-zinc-500">
+                    Requires an account validated as admin in the database
+                  </p>
+                </div>
+              </div>
+              <span className="px-2 py-0.5 rounded-md bg-zinc-100 border border-zinc-200 text-[10px] font-semibold text-zinc-600 uppercase">
+                Admin Only
+              </span>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
                 <label className="block text-xs font-semibold text-zinc-700 mb-1.5">
-                  Username
+                  Admin Username
                 </label>
                 <input
                   type="text"
@@ -104,7 +89,7 @@ export default function LandingAuthScreen({
                   minLength={3}
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  placeholder="e.g. etudiant42"
+                  placeholder="Enter admin username"
                   className="w-full rounded-xl border border-zinc-300 bg-zinc-50/60 px-3.5 py-2.5 text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900 focus:bg-white"
                 />
               </div>
@@ -119,7 +104,7 @@ export default function LandingAuthScreen({
                   minLength={4}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Minimum 4 characters"
+                  placeholder="Enter password"
                   className="w-full rounded-xl border border-zinc-300 bg-zinc-50/60 px-3.5 py-2.5 text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900 focus:bg-white"
                 />
               </div>
@@ -133,59 +118,47 @@ export default function LandingAuthScreen({
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold transition-colors cursor-pointer disabled:opacity-50"
+                className="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold transition-colors cursor-pointer disabled:opacity-50"
               >
-                {loading
-                  ? 'Authenticating...'
-                  : tab === 'register'
-                  ? 'Create Account & Enter Search Portal'
-                  : 'Sign In to Search Portal'}
+                <LogIn className="w-4 h-4" />
+                {loading ? 'Verifying Admin Status...' : 'Sign In as Administrator'}
               </button>
 
-              <div className="flex items-center gap-1.5 text-[11px] text-zinc-500 pt-1">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                <span>Passwords are protected using salted PBKDF2-HMAC-SHA256 hashing.</span>
+              <div className="space-y-1.5 pt-1 text-[11px] text-zinc-500">
+                <div className="flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                  <span>Passwords are protected using salted PBKDF2-HMAC-SHA256 hashing.</span>
+                </div>
+                <p className="text-zinc-400">
+                  Public account creation is disabled. Non-validated users do not receive account access and browse as Guest.
+                </p>
               </div>
             </form>
           </div>
 
-          {/* Right: Guest & Admin Access */}
+          {/* Right: Guest Access */}
           <div className="md:col-span-5 flex flex-col gap-4">
             <div className="bg-white rounded-2xl border border-zinc-200/90 shadow-2xs p-5 flex-1 flex flex-col justify-between">
               <div>
                 <div className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 mb-3">
                   <Search className="w-4 h-4" />
                 </div>
-                <h2 className="text-base font-bold text-zinc-950">Access as Guest</h2>
-                <p className="text-xs text-zinc-500 mt-1 leading-relaxed">
-                  Search the Reuters-21578 collection and inspect the Top-K ranked results immediately without an account. You can sign in anytime from the top-right corner.
+                <h2 className="text-base font-bold text-zinc-950">Enter as Guest</h2>
+                <p className="text-xs text-zinc-500 mt-1.5 leading-relaxed">
+                  Search the Reuters-21578 collection and inspect the Top-K ranked results immediately without an account.
                 </p>
+                <ul className="mt-3 space-y-1.5 text-[11px] text-zinc-600">
+                  <li>• Free-text &amp; benchmark query search</li>
+                  <li>• Top-K ranked results with highlighted terms</li>
+                  <li>• Relevance marking, saved searches, downloads &amp; Admin Studio require Admin sign-in</li>
+                </ul>
               </div>
               <button
                 type="button"
                 onClick={onContinueGuest}
-                className="mt-4 w-full py-2.5 px-4 rounded-xl border border-zinc-300 bg-zinc-50 hover:bg-zinc-100 text-zinc-900 text-xs font-bold cursor-pointer transition-colors"
+                className="mt-5 w-full py-2.5 px-4 rounded-xl border border-zinc-300 bg-zinc-50 hover:bg-zinc-100 text-zinc-900 text-xs font-bold cursor-pointer transition-colors"
               >
                 Continue as Guest &rarr;
-              </button>
-            </div>
-
-            <div className="bg-white rounded-2xl border border-zinc-200/90 shadow-2xs p-5 flex flex-col justify-between">
-              <div>
-                <div className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-zinc-100 border border-zinc-200 text-zinc-800 mb-3">
-                  <Settings className="w-4 h-4" />
-                </div>
-                <h2 className="text-base font-bold text-zinc-950">Administrator Studio</h2>
-                <p className="text-xs text-zinc-500 mt-1 leading-relaxed">
-                  Manage corpus ingestion, NLP pipeline, index checkpoints, search parameters, and model evaluation benchmarks.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={onOpenAdmin}
-                className="mt-4 w-full py-2.5 px-4 rounded-xl bg-zinc-100 hover:bg-zinc-200 text-zinc-900 text-xs font-bold cursor-pointer transition-colors"
-              >
-                Open Admin Studio &rarr;
               </button>
             </div>
           </div>

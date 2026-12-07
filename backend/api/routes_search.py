@@ -1,8 +1,10 @@
 """Search Configuration & Query Execution endpoints (`/api/search`)."""
 
 from typing import Optional
-from fastapi import APIRouter, Header, HTTPException
+from fastapi import APIRouter, Depends, Header, HTTPException
 from pydantic import BaseModel
+
+from api.deps import extract_bearer_token, require_admin
 
 from core.evaluator import load_qrels, load_queries
 from core.search_engine import (
@@ -36,15 +38,6 @@ class SearchQueryReq(BaseModel):
     test_qid: Optional[str] = None
 
 
-def _extract_token(authorization: Optional[str]) -> Optional[str]:
-    if not authorization:
-        return None
-    parts = authorization.strip().split(" ", 1)
-    if len(parts) == 2 and parts[0].lower() == "bearer":
-        return parts[1].strip()
-    return authorization.strip()
-
-
 @router.get("/config")
 def get_search_config():
     """Returns active Admin search configuration, available indexes, and option lists."""
@@ -63,7 +56,7 @@ def get_search_config():
 
 
 @router.post("/config")
-def update_search_config(req: SearchConfigReq):
+def update_search_config(req: SearchConfigReq, _admin: str = Depends(require_admin)):
     """Saves Admin search settings to `search_config.json` and refreshes search index."""
     saved = save_search_config(req.model_dump())
     try:
@@ -133,14 +126,16 @@ def run_search_query(
     result["pipeline_steps"] = pipeline.step_order
     result["test_qid"] = req.test_qid
 
-    token = _extract_token(authorization)
+    token = extract_bearer_token(authorization)
     username = get_username_from_token(token)
     if username:
         entry = append_search_history(username, result, classes_map=state.classes_map)
         result["history_id"] = entry["id"]
         result["authenticated_user"] = username
+        result["role"] = "admin"
     else:
         result["history_id"] = None
         result["authenticated_user"] = None
+        result["role"] = "guest"
 
     return result

@@ -19,11 +19,16 @@ from api import (
     users_router,
 )
 from state import state
+from core.users import ensure_default_admin
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    """Preloads the built-in Reuters-21578 sample dataset on server startup."""
+    """Preloads the built-in Reuters-21578 sample dataset and seeded admin on server startup."""
+    try:
+        ensure_default_admin()
+    except Exception as exc:
+        print(f"[Startup] Could not initialize default admin user: {exc}")
     try:
         docs = state.load_sample_dataset()
         print(f"[Startup] Preloaded {len(docs)} sample Reuters documents.")

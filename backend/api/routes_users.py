@@ -1,21 +1,20 @@
-"""User authentication, saved searches, downloads, and profile endpoints (`/api/users`)."""
+"""Admin-only authentication, saved searches, downloads, and profile endpoints (`/api/users`)."""
 
 import json
 from typing import Optional
-from fastapi import APIRouter, Header, HTTPException, Query
+from fastapi import APIRouter, Depends, Header, HTTPException, Query
 from fastapi.responses import Response
 from pydantic import BaseModel
 
+from api.deps import extract_bearer_token, require_admin
 from core.users import (
-    delete_saved_search,
-    get_username_from_token,
     load_user_profile_doc,
     login_user,
     logout_token,
     record_download_event,
-    register_user,
     serialize_results_csv,
     set_search_saved,
+    delete_saved_search,
     update_result_relevance,
 )
 from state import state
@@ -34,62 +33,53 @@ class RelevanceReq(BaseModel):
     relevant: bool
 
 
-def _require_user(authorization: Optional[str]) -> str:
-    if not authorization:
-        raise HTTPException(status_code=401, detail="Authentication required.")
-    parts = authorization.strip().split(" ", 1)
-    token = parts[1].strip() if (len(parts) == 2 and parts[0].lower() == "bearer") else authorization.strip()
-    username = get_username_from_token(token)
-    if not username:
-        raise HTTPException(status_code=401, detail="Invalid or expired session token.")
-    return username
-
-
 @router.post("/register")
-def register(req: AuthReq):
-    """Creates a new user with salted PBKDF2 password hashing."""
-    try:
-        auth = register_user(req.username, req.password)
-    except ValueError as exc:
-        raise HTTPException(status_code=400, detail=str(exc)) from exc
-    return {"status": "success", **auth}
+def register(_req: AuthReq):
+    """Public account creation is disabled; only DB-validated admins may authenticate."""
+    raise HTTPException(
+        status_code=403,
+        detail=(
+            "Account creation is disabled. Only database-validated admin accounts can sign in; "
+            "all other visitors enter as Guest."
+        ),
+    )
 
 
 @router.post("/login")
 def login(req: AuthReq):
-    """Authenticates a user and returns a Bearer session token."""
+    """Authenticates a DB-validated admin user and returns a Bearer session token."""
     try:
         auth = login_user(req.username, req.password)
     except ValueError as exc:
         raise HTTPException(status_code=401, detail=str(exc)) from exc
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
     return {"status": "success", **auth}
 
 
 @router.post("/logout")
 def logout(authorization: Optional[str] = Header(default=None)):
     """Revokes the current session token."""
-    if authorization:
-        parts = authorization.strip().split(" ", 1)
-        token = parts[1].strip() if (len(parts) == 2 and parts[0].lower() == "bearer") else authorization.strip()
+    token = extract_bearer_token(authorization)
+    if token:
         logout_token(token)
     return {"status": "success"}
 
 
 @router.get("/me")
-def get_my_profile(authorization: Optional[str] = Header(default=None)):
-    """Returns the authenticated user's persistent history and computed profile."""
-    username = _require_user(authorization)
-    return load_user_profile_doc(username)
+def get_my_profile(username: str = Depends(require_admin)):
+    """Returns the authenticated admin user's persistent history and computed profile."""
+    doc = load_user_profile_doc(username)
+    return {**doc, "role": "admin", "validated": True}
 
 
 @router.post("/history/{history_id}/relevance")
 def mark_relevance(
     history_id: str,
     req: RelevanceReq,
-    authorization: Optional[str] = Header(default=None),
+    username: str = Depends(require_admin),
 ):
-    """Toggles a document's relevance judgment and recomputes the user's profile."""
-    username = _require_user(authorization)
+    """Toggles a document's relevance judgment and recomputes the admin's profile."""
     try:
         updated = update_result_relevance(
             username,
@@ -106,10 +96,9 @@ def mark_relevance(
 @router.post("/history/{history_id}/save")
 def save_search(
     history_id: str,
-    authorization: Optional[str] = Header(default=None),
+    username: str = Depends(require_admin),
 ):
     """Saves a search execution to `Mes recherches`."""
-    username = _require_user(authorization)
     try:
         entry = set_search_saved(username, history_id, saved=True)
     except ValueError as exc:
@@ -120,10 +109,9 @@ def save_search(
 @router.delete("/saved/{history_id}")
 def remove_saved_search(
     history_id: str,
-    authorization: Optional[str] = Header(default=None),
+    username: str = Depends(require_admin),
 ):
     """Deletes a saved search from `Mes recherches`."""
-    username = _require_user(authorization)
     if not delete_saved_search(username, history_id):
         raise HTTPException(status_code=404, detail="Saved search not found.")
     return {"status": "success", "deleted": history_id}
@@ -133,10 +121,9 @@ def remove_saved_search(
 def download_search_results(
     history_id: str,
     fmt: str = Query("csv", description="Export format: csv or json"),
-    authorization: Optional[str] = Header(default=None),
+    username: str = Depends(require_admin),
 ):
-    """Exports search results in CSV or JSON and records the download in user history."""
-    username = _require_user(authorization)
+    """Exports search results in CSV or JSON and records the download in history."""
     doc = load_user_profile_doc(username)
     entry = next((e for e in doc["history"] if e.get("id") == history_id), None)
     if not entry:

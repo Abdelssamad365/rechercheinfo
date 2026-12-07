@@ -37,25 +37,34 @@ export default function App() {
   const [appLoading, setAppLoading] = useState(false);
   const [activeCheckpointName, setActiveCheckpointName] = useState('');
 
-  // Global auth state & entry screen
+  // Global admin-only auth state & entry screen
   const [authToken, setAuthToken] = useState(() => localStorage.getItem('reuters_auth_token') || '');
   const [authUser, setAuthUser] = useState(() => localStorage.getItem('reuters_auth_user') || '');
+  const [authRole, setAuthRole] = useState(() => localStorage.getItem('reuters_auth_role') || '');
+  const isAdmin = Boolean(authToken && authUser && authRole === 'admin');
+
   const [hasEnteredApp, setHasEnteredApp] = useState(() => {
     const params = new URLSearchParams(window.location.search);
-    if (params.get('mode') || params.get('stage')) return true;
-    return Boolean(localStorage.getItem('reuters_auth_token'));
+    if (params.get('mode') === 'search') return true;
+    return Boolean(localStorage.getItem('reuters_auth_token') && localStorage.getItem('reuters_auth_role') === 'admin');
   });
   const [showAuthScreen, setShowAuthScreen] = useState(() => {
     const params = new URLSearchParams(window.location.search);
-    if (params.get('mode') || params.get('stage')) return false;
-    return !localStorage.getItem('reuters_auth_token');
+    const hasValidAdmin = Boolean(
+      localStorage.getItem('reuters_auth_token') && localStorage.getItem('reuters_auth_role') === 'admin'
+    );
+    if (params.get('mode') === 'search') return false;
+    if ((params.get('mode') === 'admin' || params.get('stage')) && !hasValidAdmin) return true;
+    return !hasValidAdmin;
   });
 
-  // Workspace navigation state (supports ?mode=search or ?stage=evaluation)
+  // Workspace navigation state (Admin Studio requires validated admin auth; Guests stay in Search Portal)
   const [appMode, setAppMode] = useState(() => {
     const params = new URLSearchParams(window.location.search);
-    if (params.get('stage')) return 'admin';
-    if (params.get('mode') === 'admin') return 'admin';
+    const hasValidAdmin = Boolean(
+      localStorage.getItem('reuters_auth_token') && localStorage.getItem('reuters_auth_role') === 'admin'
+    );
+    if (hasValidAdmin && (params.get('stage') || params.get('mode') === 'admin')) return 'admin';
     return 'search';
   });
   const [viewMode, setViewMode] = useState(() => {
@@ -102,18 +111,51 @@ export default function App() {
     [viewMode]
   );
 
-  // Hydrate backend health + restore existing in-memory index on page load/refresh
+  const handleClearAuth = useCallback(() => {
+    localStorage.removeItem('reuters_auth_token');
+    localStorage.removeItem('reuters_auth_user');
+    localStorage.removeItem('reuters_auth_role');
+    setAuthToken('');
+    setAuthUser('');
+    setAuthRole('');
+    setAppMode('search');
+  }, []);
+
+  // Hydrate backend health + verify stored admin session + restore index metrics if admin
   useEffect(() => {
-    api.checkHealth()
-      .then(async (data) => {
+    let cancelled = false;
+
+    const verifyAndHydrate = async () => {
+      let verifiedAdmin = isAdmin;
+      if (authToken) {
+        try {
+          const me = await api.getMyProfile(authToken);
+          if (!cancelled && me?.role === 'admin' && me?.validated === true) {
+            verifiedAdmin = true;
+          } else if (!cancelled) {
+            verifiedAdmin = false;
+            handleClearAuth();
+          }
+        } catch {
+          if (!cancelled) {
+            verifiedAdmin = false;
+            handleClearAuth();
+          }
+        }
+      }
+
+      try {
+        const data = await api.checkHealth();
+        if (cancelled) return;
         setBackendOnline(true);
         if (data.num_documents > 0) {
           setDocCount(data.num_documents);
           setDatasetName(data.dataset_loaded || 'Reuters-21578 Sample');
         }
-        if (data.has_index) {
+        if (data.has_index && verifiedAdmin) {
           try {
             const existing = await api.getMetrics();
+            if (cancelled) return;
             setIsIndexed(true);
             setMetricsData(existing.metrics);
             setVocabSize(existing.vocabulary_size || existing.metrics?.vocabulary_size || 0);
@@ -126,12 +168,17 @@ export default function App() {
             console.warn('Could not hydrate active index metrics:', e);
           }
         }
-      })
-      .catch((err) => {
-        setBackendOnline(false);
-        console.warn('Backend server not yet ready:', err);
-      });
-  }, []);
+      } catch (err) {
+        if (!cancelled) {
+          setBackendOnline(false);
+          console.warn('Backend server not yet ready:', err);
+        }
+      }
+    };
+
+    verifyAndHydrate();
+    return () => { cancelled = true; };
+  }, [authToken, isAdmin, handleClearAuth]);
 
   // Track active section while scrolling in Studio Scroll mode
   useEffect(() => {
@@ -233,25 +280,34 @@ export default function App() {
   };
 
   const handleAuthSuccess = useCallback(
-    (token, username) => {
+    (token, username, role = 'admin') => {
       localStorage.setItem('reuters_auth_token', token);
       localStorage.setItem('reuters_auth_user', username);
+      localStorage.setItem('reuters_auth_role', role);
       setAuthToken(token);
       setAuthUser(username);
+      setAuthRole(role);
       setShowAuthScreen(false);
       setHasEnteredApp(true);
-      setAppMode('search');
-      addToast('success', 'Signed In', `Welcome back, ${username}!`);
+      const params = new URLSearchParams(window.location.search);
+      const wantsAdmin = params.get('mode') === 'admin' || Boolean(params.get('stage'));
+      setAppMode(wantsAdmin ? 'admin' : 'search');
+      addToast('success', 'Admin Signed In', `Welcome back, ${username}!`);
     },
     [addToast]
   );
 
-  const handleClearAuth = useCallback(() => {
-    localStorage.removeItem('reuters_auth_token');
-    localStorage.removeItem('reuters_auth_user');
-    setAuthToken('');
-    setAuthUser('');
-  }, []);
+  const handleSetAppMode = useCallback(
+    (nextMode) => {
+      if (nextMode === 'admin' && !isAdmin) {
+        setShowAuthScreen(true);
+        addToast('info', 'Admin Access Required', 'Sign in with a database-validated admin account to open Admin Studio.');
+        return;
+      }
+      setAppMode(nextMode);
+    },
+    [isAdmin, addToast]
+  );
 
   const handleLogout = useCallback(async () => {
     if (authToken) await api.logoutUser(authToken).catch(() => {});
@@ -271,11 +327,6 @@ export default function App() {
             setHasEnteredApp(true);
             setAppMode('search');
           }}
-          onOpenAdmin={() => {
-            setShowAuthScreen(false);
-            setHasEnteredApp(true);
-            setAppMode('admin');
-          }}
           canCancel={hasEnteredApp}
           onCancel={() => setShowAuthScreen(false)}
         />
@@ -294,24 +345,25 @@ export default function App() {
         vocabSize={vocabSize}
         backendOnline={backendOnline}
         activeStepCount={stepOrder.length}
-        appMode={appMode}
-        setAppMode={setAppMode}
+        appMode={isAdmin ? appMode : 'search'}
+        setAppMode={handleSetAppMode}
         viewMode={viewMode}
         setViewMode={setViewMode}
         activeStage={activeStage}
         onSelectStage={navigateToStage}
-        authUser={authUser}
+        authUser={isAdmin ? authUser : ''}
+        isAdmin={isAdmin}
         onOpenLogin={() => setShowAuthScreen(true)}
         onLogout={handleLogout}
       />
 
       {/* Main Studio Workspace */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 pb-14 space-y-6">
-        {appMode === 'search' ? (
+        {!isAdmin || appMode === 'search' ? (
           <SearchPortal
             onNotify={addToast}
-            token={authToken}
-            username={authUser}
+            token={isAdmin ? authToken : ''}
+            username={isAdmin ? authUser : ''}
             onClearAuth={handleClearAuth}
             onRequestLogin={() => setShowAuthScreen(true)}
             onInspectDocument={(docId, highlightTerm, weight, modelLabel) =>
@@ -428,7 +480,7 @@ export default function App() {
       <DocumentQuickPeek
         peekInfo={quickPeek}
         onClose={() => setQuickPeek(null)}
-        onSendToPipeline={handleSendDocToPipeline}
+        onSendToPipeline={isAdmin ? handleSendDocToPipeline : undefined}
       />
     </div>
   );

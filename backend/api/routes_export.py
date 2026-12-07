@@ -1,9 +1,10 @@
 """Disk serialization and checkpoint management endpoints (`/api/export`)."""
 
 from typing import Optional
-from fastapi import APIRouter, File, HTTPException, Query, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
+from api.deps import require_admin
 from core.memory_monitor import compute_index_metrics
 from core.storage import (
     delete_saved_index,
@@ -19,7 +20,11 @@ from core.storage import (
 from state import state
 
 
-router = APIRouter(prefix="/api/export", tags=["Export"])
+router = APIRouter(
+    prefix="/api/export",
+    tags=["Export"],
+    dependencies=[Depends(require_admin)],
+)
 
 
 class SaveIndexReq(BaseModel):
